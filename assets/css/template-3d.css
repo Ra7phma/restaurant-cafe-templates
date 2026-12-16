@@ -1,0 +1,162 @@
+/* ============================================================
+   Mise Studio — 3D interactive layer for the six template demos
+   Loaded after each template's inline styles.
+   Depends on html.t3d (added by template-3d.js).
+   ============================================================ */
+
+/* Hero: CSS vars are set by template-3d.js, range -1..1 */
+html.t3d .hero{--t3d-x:0;--t3d-y:0;--t3d-rx:0deg;--t3d-ry:0deg}
+html.t3d .hero-visual{perspective:1300px}
+
+/* Card tilt toward the pointer */
+html.t3d .hero-visual .hero-frame,
+html.t3d .hero-visual .hero-img{will-change:transform}
+html.t3d body[data-t3d="mellow"] .hero-visual .hero-img{transform:rotateX(var(--t3d-rx)) rotateY(var(--t3d-ry))}
+html.t3d body[data-t3d="sora"] .hero-visual .hero-img{transform:rotateX(var(--t3d-rx)) rotateY(var(--t3d-ry))}
+html.t3d body[data-t3d="butter"] .hero-visual .hero-frame{transform:rotate(1.5deg) rotateX(var(--t3d-rx)) rotateY(var(--t3d-ry))}
+html.t3d body[data-t3d="brasa"] .hero-visual .hero-frame{transform:rotate(2deg) rotateX(var(--t3d-rx)) rotateY(var(--t3d-ry))}
+
+/* Floating pieces move at their own depth (translate composes with existing transforms) */
+html.t3d body[data-t3d="mellow"] .float-card{translate:calc(var(--t3d-x) * 24px) calc(var(--t3d-y) * 24px)}
+html.t3d body[data-t3d="mellow"] .badge-round{translate:calc(var(--t3d-x) * -30px) calc(var(--t3d-y) * -30px)}
+html.t3d body[data-t3d="butter"] .sticker-round{translate:calc(var(--t3d-x) * -28px) calc(var(--t3d-y) * -28px)}
+html.t3d body[data-t3d="butter"] .mini-card{translate:calc(var(--t3d-x) * 26px) calc(var(--t3d-y) * 26px)}
+html.t3d body[data-t3d="brasa"] .hero-visual .sticker{translate:calc(var(--t3d-x) * -28px) calc(var(--t3d-y) * -28px)}
+html.t3d body[data-t3d="brasa"] .hero-chip{translate:calc(var(--t3d-x) * 24px) calc(var(--t3d-y) * 24px)}
+html.t3d body[data-t3d="sora"] .seal{translate:calc(var(--t3d-x) * -26px) calc(var(--t3d-y) * -26px)}
+html.t3d body[data-t3d="sora"] .vertical{translate:calc(var(--t3d-x) * 18px) calc(var(--t3d-y) * 18px)}
+
+/* Full-bleed heroes: photo drifts behind the text */
+html.t3d body[data-t3d="saffron"] .hero-bg{translate:calc(var(--t3d-x) * -20px) calc(var(--t3d-y) * -20px)}
+html.t3d body[data-t3d="forno"] .hero-bg{translate:calc(var(--t3d-x) * -20px) calc(var(--t3d-y) * -20px)}
+html.t3d body[data-t3d="forno"] .sticker{translate:calc(var(--t3d-x) * 24px) calc(var(--t3d-y) * 24px)}
+
+/* ---------- Spinnable 3D disc ---------- */
+.t3d-spin{
+  position:absolute;width:var(--spin,140px);height:var(--spin,140px);
+  perspective:900px;z-index:5;cursor:grab;touch-action:none;
+  -webkit-user-select:none;user-select:none;outline:none;
+}
+.t3d-spin:active{cursor:grabbing}
+.t3d-spin-inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  will-change:transform;
+}
+.t3d-face{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+}
+.t3d-front{border:var(--t3d-ring,3px solid #fff);background:var(--t3d-facebg,#222)}
+.t3d-front img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.t3d-back{
+  transform:rotateY(180deg);gap:.35em;text-align:center;line-height:1;
+  background:var(--t3d-back,#222);color:var(--t3d-ink,#fff);
+  border:var(--t3d-ring,3px solid #fff);
+  font-family:var(--t3d-font,Georgia,serif);
+}
+.t3d-back b{font-weight:600;font-size:calc(var(--spin,140px) * .24);letter-spacing:.02em;display:block}
+.t3d-back span{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;
+  font-size:calc(var(--spin,140px) * .075);letter-spacing:.2em;text-transform:uppercase;
+}
+.t3d-ring{
+  position:absolute;inset:-13%;border-radius:50%;pointer-events:none;
+  border:1.5px dashed var(--t3d-ring2,rgba(255,255,255,.55));
+  transform:translateZ(-46px);animation:t3d-orbit 16s linear infinite;
+}
+@keyframes t3d-orbit{to{transform:translateZ(-46px) rotateZ(360deg)}}
+.t3d-shadow{
+  position:absolute;left:10%;right:10%;bottom:-15%;height:13%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.34),rgba(0,0,0,0));
+  filter:blur(3px);pointer-events:none;
+}
+.t3d-hint{
+  position:absolute;left:50%;bottom:-2.15rem;transform:translateX(-50%);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;
+  font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+  color:var(--t3d-hint,#fff);background:var(--t3d-hintbg,transparent);
+  padding:.3em .7em;border-radius:999px;opacity:.92;pointer-events:none;
+  transition:opacity .4s ease;
+}
+.t3d-spin.is-touched .t3d-hint{opacity:0}
+.t3d-spin:focus-visible .t3d-spin-inner{box-shadow:0 0 0 3px var(--t3d-ring2,rgba(255,255,255,.7))}
+
+/* Per-template palette and spot */
+body[data-t3d="saffron"] .t3d-spin{
+  right:clamp(1rem,6vw,5rem);top:22%;
+  --spin:clamp(150px,16vw,230px);
+  --t3d-hintbg:rgba(15,13,11,.72);
+  --t3d-back:var(--ink-2,#171411);--t3d-ink:var(--gold);
+  --t3d-ring:2px solid var(--gold);--t3d-ring2:rgba(201,164,92,.55);
+  --t3d-hint:var(--gold);--t3d-font:var(--display);
+}
+body[data-t3d="forno"] .t3d-spin{
+  right:clamp(1.2rem,7vw,6rem);top:34%;
+  --spin:clamp(150px,16vw,230px);
+  --t3d-hintbg:rgba(17,17,16,.72);
+  --t3d-back:var(--red);--t3d-ink:var(--cream);
+  --t3d-ring:4px solid var(--cream);--t3d-ring2:rgba(243,236,223,.6);
+  --t3d-hint:var(--cream);--t3d-font:var(--display);
+}
+body[data-t3d="mellow"] .t3d-spin{
+  right:-1.1rem;bottom:1.6rem;
+  --spin:clamp(104px,10vw,148px);
+  --t3d-hintbg:var(--cream);
+  --t3d-back:var(--espresso);--t3d-ink:var(--cream);
+  --t3d-ring:3px solid var(--white);--t3d-ring2:rgba(53,37,28,.45);
+  --t3d-hint:var(--espresso);--t3d-font:var(--display);
+}
+body[data-t3d="butter"] .t3d-spin{
+  right:-1rem;bottom:1.2rem;
+  --spin:clamp(104px,10vw,148px);
+  --t3d-hintbg:var(--cream);
+  --t3d-back:var(--cocoa);--t3d-ink:var(--butter);
+  --t3d-ring:3px solid var(--cream);--t3d-ring2:rgba(71,45,36,.45);
+  --t3d-hint:var(--cocoa);--t3d-font:var(--display);
+}
+body[data-t3d="brasa"] .t3d-spin{
+  right:-1rem;top:-1.4rem;
+  --spin:clamp(104px,10vw,140px);
+  --t3d-hintbg:var(--cream);
+  --t3d-back:var(--teal);--t3d-ink:var(--cream);
+  --t3d-ring:3px solid var(--ink);--t3d-ring2:rgba(25,23,20,.45);
+  --t3d-hint:var(--ink);--t3d-font:var(--display);
+}
+body[data-t3d="sora"] .t3d-spin{
+  right:-1rem;bottom:2.6rem;
+  --spin:clamp(104px,10vw,140px);
+  --t3d-hintbg:var(--paper);
+  --t3d-back:var(--red);--t3d-ink:var(--paper);
+  --t3d-ring:3px solid var(--paper);--t3d-ring2:rgba(197,49,42,.5);
+  --t3d-hint:var(--red);--t3d-font:var(--display);
+}
+
+@media (max-width:900px){
+  body[data-t3d="saffron"] .t3d-spin{top:4.8rem;right:.7rem;--spin:80px}
+  body[data-t3d="forno"] .t3d-spin{top:12.5rem;right:1rem;--spin:84px}
+  body[data-t3d="mellow"] .t3d-spin{right:0;bottom:.6rem;--spin:84px}
+  body[data-t3d="butter"] .t3d-spin{right:0;bottom:.4rem;--spin:84px}
+  body[data-t3d="brasa"] .t3d-spin{right:-.2rem;top:-1rem;--spin:84px}
+  body[data-t3d="sora"] .t3d-spin{right:0;bottom:2rem;--spin:84px}
+  .t3d-hint{font-size:.54rem;bottom:-1.8rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.t3d body[data-t3d="mellow"] .hero-visual .hero-img,
+  html.t3d body[data-t3d="sora"] .hero-visual .hero-img{transform:none}
+  html.t3d body[data-t3d="butter"] .hero-visual .hero-frame{transform:rotate(1.5deg)}
+  html.t3d body[data-t3d="brasa"] .hero-visual .hero-frame{transform:rotate(2deg)}
+  html.t3d .hero-visual .float-card,
+  html.t3d .hero-visual .badge-round,
+  html.t3d .hero-visual .sticker-round,
+  html.t3d .hero-visual .mini-card,
+  html.t3d .hero-visual .sticker,
+  html.t3d .hero-chip,
+  html.t3d .seal,
+  html.t3d .vertical,
+  html.t3d .sticker,
+  html.t3d .hero-bg{translate:none}
+  .t3d-ring{animation:none}
+  .t3d-hint{transition:none}
+}
