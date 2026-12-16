@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butter &amp; Crumb — Artisan Bakery</title>
+<meta name="description" content="Butter & Crumb is a small neighbourhood bakery. Fresh sourdough, buttery pastries and custom cakes, baked every morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffaf0; --pink:#f7cbc4; --pink-soft:#fbe3de; --butter:#f9e6a6; --cocoa:#472d24;
+  --cocoa-soft:#7c6458; --berry:#d96a5c; --sage:#a9c3a0; --line:rgba(71,45,36,.14);
+  --display:"DM Serif Display", Georgia, serif; --body:"Quicksand", system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--cocoa);line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--berry);color:var(--cream)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+em{font-style:italic}
+
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3.2rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--cream);border:1.5px solid var(--cocoa);border-radius:999px;padding:.35rem 1rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;margin-bottom:1.2rem;box-shadow:3px 3px 0 var(--cocoa)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid var(--cocoa);cursor:pointer;transition:.25s ease;box-shadow:4px 4px 0 var(--cocoa)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--cocoa)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cocoa)}
+.btn-cocoa{background:var(--cocoa);color:var(--cream)}
+.btn-pink{background:var(--pink);color:var(--cocoa)}
+.btn-cream{background:var(--cream);color:var(--cocoa)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,4vw,3.2rem);transition:.3s}
+.nav.scrolled{background:rgba(255,250,240,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.45rem}
+.brand-mark{width:40px;height:40px;border-radius:50%;background:var(--pink);border:2px solid var(--cocoa);display:grid;place-items:center;font-size:1.1rem;transform:rotate(-8deg)}
+.nav nav{display:flex;gap:1.7rem;font-weight:700;font-size:.94rem}
+.nav nav a{padding:.2rem 0;border-bottom:2px solid transparent;transition:.2s}
+.nav nav a:hover{border-color:var(--berry)}
+.nav .btn{padding:.65rem 1.3rem;font-size:.86rem;box-shadow:3px 3px 0 var(--cocoa)}
+.menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:.4rem;z-index:60}
+.menu-btn span{width:24px;height:3px;border-radius:3px;background:var(--cocoa);transition:.3s}
+.menu-btn.open span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-btn.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mobile{position:fixed;inset:0;z-index:45;background:var(--pink-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;font-family:var(--display);font-size:2.2rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile.open{opacity:1;pointer-events:auto}
+
+/* hero */
+.hero{padding:clamp(7.5rem,15vh,9.5rem) 0 2.5rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--butter);top:-140px;left:-140px;z-index:-1;opacity:.8}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--pink-soft);bottom:-120px;right:-100px;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(3rem,6.2vw,5.3rem);margin-bottom:1.4rem}
+.hero h1 em{color:var(--berry)}
+.hero p{font-size:1.06rem;color:var(--cocoa-soft);max-width:29rem;margin-bottom:2rem;font-weight:500}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-visual{position:relative}
+.hero-frame{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:4/3.6;border:3px solid var(--cocoa);box-shadow:10px 10px 0 var(--pink);transform:rotate(1.5deg)}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+.sticker-round{position:absolute;right:-14px;top:-22px;width:112px;height:112px;border-radius:50%;background:var(--butter);border:2.5px dashed var(--cocoa);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:.98rem;line-height:1.1;transform:rotate(10deg);z-index:2}
+.mini-card{position:absolute;left:-18px;bottom:22px;background:var(--cream);border:2.5px solid var(--cocoa);border-radius:20px;padding:.8rem 1.1rem;display:flex;align-items:center;gap:.7rem;box-shadow:5px 5px 0 var(--cocoa);transform:rotate(-3deg);font-size:.86rem;font-weight:700;line-height:1.25;z-index:2}
+.mini-card span{font-size:1.6rem}
+.mini-card small{display:block;font-weight:500;color:var(--cocoa-soft);font-size:.78rem}
+
+/* ticker */
+.ticker{background:var(--pink);border-top:2.5px solid var(--cocoa);border-bottom:2.5px solid var(--cocoa);padding:.9rem 0;overflow:hidden;white-space:nowrap;margin-top:1.5rem;transform:rotate(-.8deg) scale(1.02)}
+.ticker-track{display:inline-flex;gap:1.8rem;align-items:center;font-family:var(--display);font-size:1.3rem;animation:slide 26s linear infinite}
+.ticker-track i{font-style:normal;color:var(--berry)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{scroll-margin-top:80px}
+.section{padding:clamp(4.5rem,10vh,7rem) 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 2.8rem}
+.sec-head h2{font-size:clamp(2.3rem,4.8vw,3.7rem);margin-bottom:.9rem}
+.sec-head p{color:var(--cocoa-soft)}
+
+/* bake grid */
+.bakes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.bake{background:#fff;border:2px solid var(--cocoa);border-radius:26px;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:.25s ease;position:relative}
+.bake:hover{transform:translateY(-5px) rotate(-.8deg);box-shadow:6px 6px 0 var(--cocoa)}
+.bake-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem}
+.bake-icon{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:1.5rem;background:var(--pink-soft)}
+.bake:nth-child(2n) .bake-icon{background:var(--butter)}
+.bake:nth-child(3n) .bake-icon{background:#dcebd6}
+.bake-price{font-family:var(--display);font-size:1.5rem;color:var(--berry)}
+.bake h3{font-size:1.35rem}
+.bake p{font-size:.9rem;color:var(--cocoa-soft);flex:1}
+.bake-tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.04em;background:var(--butter);border:1.5px solid var(--cocoa);border-radius:999px;padding:.15rem .65rem}
+.bake-tag.pink{background:var(--pink)}
+.bake-tag.green{background:#dcebd6}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.story-img{position:relative}
+.story-img img{width:100%;aspect-ratio:4/3.6;object-fit:cover;border-radius:32px;border:3px solid var(--cocoa);box-shadow:10px 10px 0 var(--butter)}
+.story h2{font-size:clamp(2.3rem,4.8vw,3.7rem);margin-bottom:1.2rem}
+.story p{color:var(--cocoa-soft);margin-bottom:1.1rem;max-width:30rem}
+.ticks{list-style:none;margin-top:1.6rem;display:flex;flex-direction:column;gap:.7rem}
+.ticks li{display:flex;gap:.7rem;align-items:center;font-weight:700}
+.ticks li::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--sage);border:2px solid var(--cocoa);display:grid;place-items:center;font-size:.78rem;flex:none}
+
+/* cakes */
+.cakes{background:var(--cocoa);color:var(--cream);border-radius:36px;padding:clamp(2rem,6vw,4.2rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;overflow:hidden}
+.cakes::after{content:"♡";position:absolute;right:-20px;bottom:-70px;font-size:15rem;color:rgba(247,203,196,.12);line-height:1}
+.cakes .eyebrow{background:var(--butter);box-shadow:none;color:var(--cocoa)}
+.cakes h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:1rem;position:relative;z-index:1}
+.cakes p{color:rgba(255,250,240,.78);max-width:28rem;margin-bottom:1.7rem;position:relative;z-index:1}
+.cakes .btn{position:relative;z-index:1;border-color:var(--cream);box-shadow:4px 4px 0 var(--pink)}
+.cake-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:.8rem}
+.cake-list li{list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;background:rgba(255,250,240,.08);border:1.5px solid rgba(255,250,240,.22);border-radius:16px;padding:.85rem 1.1rem;font-weight:700;font-size:.93rem}
+.cake-list span{color:var(--butter);font-family:var(--display);font-size:1.05rem}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.visit-card{border:2px solid var(--cocoa);border-radius:28px;padding:clamp(1.6rem,4vw,2.5rem);background:#fff}
+.visit-card.pinkbg{background:var(--pink-soft)}
+.visit-card h3{font-size:1.75rem;margin-bottom:1rem}
+.visit-card p{color:var(--cocoa-soft);font-size:.95rem}
+.hours{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1.5px dashed var(--line);font-size:.93rem}
+.hours:last-child{border-bottom:0}
+.hours span{color:var(--cocoa-soft)}
+.hours b{font-weight:700}
+
+footer{padding:2rem 0 2.6rem;border-top:2px solid var(--cocoa);margin-top:3rem;font-size:.85rem;color:var(--cocoa-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{font-family:var(--display);color:var(--cocoa);font-size:1.15rem;font-weight:400}
+
+.back-pill{position:fixed;left:1.1rem;bottom:1.1rem;z-index:70;display:inline-flex;align-items:center;gap:.45rem;background:rgba(71,45,36,.88);color:var(--cream);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem 1rem;border-radius:999px;font-size:.76rem;font-weight:700;transition:.25s;border:1.5px solid rgba(255,250,240,.25)}
+.back-pill:hover{background:var(--berry)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid,.story,.cakes,.visit{grid-template-columns:1fr}
+  .bakes{grid-template-columns:1fr 1fr}
+  .nav nav{display:none}
+  .nav .btn{display:none}
+  .menu-btn{display:flex}
+  .hero-visual{max-width:540px;margin:0 auto;width:100%}
+}
+@media (max-width:600px){
+  .bakes{grid-template-columns:1fr}
+  .sticker-round{width:92px;height:92px;font-size:.82rem;right:-4px;top:-14px}
+  .mini-card{left:-4px}
+  .cakes{border-radius:26px}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="brand-mark">🥐</span>Butter &amp; Crumb</a>
+  <nav><a href="#bakes">Today's bake</a><a href="#story">Our story</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a></nav>
+  <a href="#visit" class="btn btn-pink">Order ahead</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile" id="mobile"><a href="#bakes">Today's bake</a><a href="#story">Our story</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a></div>
+<a class="back-pill" href="../../index.html">← All templates</a>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">✿ Small-batch bakery · Eastside</span>
+        <h1>Freshly baked,<br>full of <em>heart.</em></h1>
+        <p>Sourdough that crackles, croissants that shatter, and cakes made for your best days. Everything comes out of our oven each morning.</p>
+        <div class="hero-actions">
+          <a href="#bakes" class="btn btn-cocoa">See today's bake</a>
+          <a href="#cakes" class="btn btn-cream">Order a cake</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame"><img src="../../assets/img/butter-hero.jpg" alt="Golden croissants and fresh bread on a pastel background" fetchpriority="high"></div>
+        <div class="sticker-round">baked<br>this<br>morning!</div>
+        <div class="mini-card"><span>🎂</span><div>Custom cakes<small>Ready in 48 hours</small></div></div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>fresh sourdough</span><i>✿</i><span>butter croissants</span><i>✿</i><span>cinnamon rolls</span><i>✿</i><span>custom cakes</span><i>✿</i><span>small batch</span><i>✿</i>
+        <span>fresh sourdough</span><i>✿</i><span>butter croissants</span><i>✿</i><span>cinnamon rolls</span><i>✿</i><span>custom cakes</span><i>✿</i><span>small batch</span><i>✿</i>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bakes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Today's bake</span>
+        <h2>Out of the oven at 7 am.</h2>
+        <p>A small selection from our counter. When it is gone, it is gone — so come early!</p>
+      </div>
+      <div class="bakes">
+        <div class="bake reveal">
+          <div class="bake-top"><span class="bake-icon">🥖</span><span class="bake-price">$6</span></div>
+          <h3>Country Sourdough</h3>
+          <p>48-hour ferment, crackly crust, open crumb. Our most-loved loaf.</p>
+          <span class="bake-tag">Best seller</span>
+        </div>
+        <div class="bake reveal">
+          <div class="bake-top"><span class="bake-icon">🥐</span><span class="bake-price">$4.5</span></div>
+          <h3>Butter Croissant</h3>
+          <p>Three-day lamination with cultured butter. Shatteringly flaky.</p>
+          <span class="bake-tag pink">Every day</span>
+        </div>
+        <div class="bake reveal">
+          <div class="bake-top"><span class="bake-icon">🍥</span><span class="bake-price">$5</span></div>
+          <h3>Cinnamon Roll</h3>
+          <p>Sticky, soft and warm with a little vanilla cream cheese glaze.</p>
+          <span class="bake-tag">Weekends</span>
+        </div>
+        <div class="bake reveal">
+          <div class="bake-top"><span class="bake-icon">🥧</span><span class="bake-price">$5.5</span></div>
+          <h3>Lemon Meringue Tart</h3>
+          <p>Sharp lemon curd, torched meringue, crisp sweet pastry.</p>
+          <span class="bake-tag green">New</span>
+        </div>
+        <div class="bake reveal">
+          <div class="bake-top"><span class="bake-icon">🍪</span><span class="bake-price">$3</span></div>
+          <h3>Brown Butter Cookie</h3>
+          <p>Chewy centre, crisp edge, flaky sea salt on top.</p>
+          <span class="bake-tag pink">Fan favourite</span>
+        </div>
+        <div class="bake reveal">
+          <div class="bake-top"><span class="bake-icon">🍞</span><span class="bake-price">$7</span></div>
+          <h3>Seeded Rye Loaf</h3>
+          <p>Hearty, nutty and packed with toasted seeds. Vegan.</p>
+          <span class="bake-tag green">Vegan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story" style="padding-top:0">
+    <div class="wrap story">
+      <div class="story-img reveal"><img src="../../assets/img/butter-side.jpg" alt="Artisan breads and pastries on bakery shelves" loading="lazy"></div>
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2>From our oven<br>to your table.</h2>
+        <p>Butter &amp; Crumb began with a home oven, a sourdough starter named Doughlene, and a lot of early mornings. Today we are still small by choice — every loaf is shaped and scored by hand.</p>
+        <ul class="ticks">
+          <li>Baked fresh every single morning</li>
+          <li>Flour from a family mill two hours away</li>
+          <li>No preservatives, ever</li>
+          <li>Gluten-free and vegan bakes on Fridays</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cakes" style="padding-top:0">
+    <div class="wrap">
+      <div class="cakes reveal">
+        <div>
+          <span class="eyebrow">Celebration cakes</span>
+          <h2>Something sweet for your big day?</h2>
+          <p>Birthdays, weddings, baby showers or just a Tuesday. Tell us the flavour and the mood — we will bake the rest.</p>
+          <a href="mailto:hello@butterandcrumb.bakery" class="btn btn-pink">Ask about a cake →</a>
+        </div>
+        <ul class="cake-list">
+          <li>Classic vanilla &amp; berry <span>from $45</span></li>
+          <li>Dark chocolate fudge <span>from $50</span></li>
+          <li>Lemon &amp; elderflower <span>from $50</span></li>
+          <li>Custom design, any size <span>from $65</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Come in</span>
+        <h2>Follow the smell of warm bread.</h2>
+      </div>
+      <div class="visit">
+        <div class="visit-card pinkbg reveal">
+          <h3>27 Dollop Lane, Eastside</h3>
+          <p>Next to the flower shop on the corner. A few stools by the window if you want to eat your pastry warm.</p>
+          <p style="margin-top:1.2rem;font-weight:700;color:var(--cocoa)">(555) 014-3361<br>hello@butterandcrumb.bakery</p>
+        </div>
+        <div class="visit-card reveal">
+          <h3>Opening hours</h3>
+          <div class="hours"><span>Tuesday – Friday</span><b>7:00 am – 4:00 pm</b></div>
+          <div class="hours"><span>Saturday – Sunday</span><b>7:30 am – 4:30 pm</b></div>
+          <div class="hours"><span>Monday</span><b>Closed (we rest!)</b></div>
+          <div class="hours"><span>Last bake</span><b>Out by 2:00 pm</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Butter &amp; Crumb</b>
+    <span>27 Dollop Lane, Eastside · (555) 014-3361</span>
+    <span>© 2026 Butter &amp; Crumb · Template demo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function scroll(){nav.classList.toggle('scrolled',window.scrollY>30)}
+  addEventListener('scroll',scroll,{passive:true});scroll();
+  var btn=document.querySelector('.menu-btn'),mob=document.getElementById('mobile');
+  btn.addEventListener('click',function(){
+    var open=mob.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+  });
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');btn.classList.remove('open');document.body.style.overflow=''})});
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
