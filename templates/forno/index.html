@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forno Nero — Wood-Fired Pizza</title>
+<meta name="description" content="Forno Nero serves wood-fired Neapolitan pizza with 72-hour dough. Dine in, take away, or order for delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#111110; --black-2:#1b1a18; --red:#e43a2d; --red-dark:#c22a1f; --cream:#f3ecdf; --grey:#a8a297;
+  --display:"Anton", Impact, sans-serif; --body:"Inter", system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--body);background:var(--black);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--red);color:var(--cream)}
+h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3.2rem)}
+.tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:1.1rem}
+.tag::before{content:"";width:26px;height:3px;background:var(--red)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.9rem;font-weight:800;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:var(--cream);border:2px solid var(--red);cursor:pointer;transition:.25s ease;transform:skew(-6deg)}
+.btn>*{transform:skew(6deg)}
+.btn:hover{background:var(--cream);color:var(--black);border-color:var(--cream);transform:skew(-6deg) translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--cream);border-color:rgba(243,236,223,.4)}
+.btn-ghost:hover{background:var(--cream);color:var(--black);border-color:var(--cream)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.3rem clamp(1.2rem,4vw,3.2rem);transition:.3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(17,17,16,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(243,236,223,.12);padding-top:.85rem;padding-bottom:.85rem}
+.brand{font-family:var(--display);font-size:1.5rem;letter-spacing:.04em;display:flex;align-items:center;gap:.55rem;text-transform:uppercase}
+.brand i{width:12px;height:12px;background:var(--red);border-radius:50%;display:inline-block;box-shadow:0 0 0 5px rgba(228,58,45,.25)}
+.nav nav{display:flex;gap:2rem;font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.nav nav a{color:rgba(243,236,223,.78);transition:color .2s}
+.nav nav a:hover{color:var(--red)}
+.nav .btn{padding:.7rem 1.3rem;font-size:.78rem}
+.menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:.4rem;z-index:60}
+.menu-btn span{width:26px;height:3px;background:var(--cream);transition:.3s}
+.menu-btn.open span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-btn.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mobile{position:fixed;inset:0;z-index:45;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;font-family:var(--display);font-size:2.6rem;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile.open{opacity:1;pointer-events:auto}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url("../../assets/img/forno-hero.jpg") center/cover no-repeat;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.07)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,16,.96) 0%,rgba(17,17,16,.55) 46%,rgba(17,17,16,.25) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(2.2rem,6vh,4rem);padding-top:9rem}
+.hero h1{font-size:clamp(3.4rem,10.5vw,9rem);line-height:.88;margin-bottom:1.6rem;max-width:11ch}
+.hero h1 span{color:var(--red);display:block}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.hero-row p{max-width:30rem;color:rgba(243,236,223,.82);font-size:1.03rem;margin-bottom:1.8rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.sticker{position:absolute;right:clamp(1.2rem,6vw,5rem);top:clamp(6.5rem,15vh,9rem);z-index:3;width:clamp(100px,12vw,150px);aspect-ratio:1;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:clamp(.82rem,1.3vw,1.05rem);line-height:1.05;letter-spacing:.05em;text-transform:uppercase;transform:rotate(12deg);box-shadow:0 14px 30px rgba(0,0,0,.4);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(372deg)}}
+
+/* marquee */
+.marq{background:var(--red);color:var(--cream);padding:.95rem 0;overflow:hidden;transform:rotate(-1.4deg) scale(1.03);margin:-1.2rem 0 0;position:relative;z-index:4}
+.marq-track{display:inline-flex;gap:2rem;align-items:center;white-space:nowrap;font-family:var(--display);font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase;animation:slide 24s linear infinite}
+.marq-track b{font-weight:400;color:#111}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* menu */
+.section{padding:clamp(4.5rem,10vh,7.5rem) 0}
+.menu-sec{background:var(--cream);color:var(--black)}
+.menu-sec .tag{color:var(--red)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.menu-head h2{font-size:clamp(2.6rem,6vw,4.8rem)}
+.menu-head p{max-width:24rem;color:#5f5a51;font-size:.97rem}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.pizza{display:flex;gap:1.4rem;padding:1.5rem 0;border-bottom:2px solid rgba(17,17,16,.12);align-items:flex-start}
+.pizza-num{font-family:var(--display);font-size:1.1rem;color:var(--red);padding-top:.35rem;flex:none;width:2rem}
+.pizza-body{flex:1}
+.pizza-top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.pizza h3{font-size:1.55rem;letter-spacing:.02em}
+.pizza-price{font-family:var(--display);font-size:1.6rem;color:var(--red);white-space:nowrap}
+.pizza p{color:#5f5a51;font-size:.92rem;margin-top:.3rem;max-width:28rem}
+.chip{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--black);color:var(--cream);padding:.22rem .55rem;margin-left:.5rem;vertical-align:middle;transform:translateY(-2px)}
+.chip.red{background:var(--red)}
+.menu-foot{margin-top:2.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+.menu-foot p{font-size:.85rem;color:#5f5a51}
+
+/* dough */
+.dough{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.dough-img{position:relative}
+.dough-img img{width:100%;aspect-ratio:4/3.6;object-fit:cover;border:6px solid var(--cream);transform:rotate(-2deg);box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+.dough-img::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--red);z-index:-1}
+.dough h2{font-size:clamp(2.5rem,5.6vw,4.4rem);margin-bottom:1.3rem}
+.dough h2 em{font-style:normal;color:var(--red)}
+.dough>div>p{color:var(--grey);margin-bottom:1.6rem;max-width:30rem}
+.dough-steps{display:flex;flex-direction:column;gap:0}
+.dstep{display:flex;gap:1.2rem;padding:1.1rem 0;border-top:1px solid rgba(243,236,223,.16);align-items:baseline}
+.dstep b{font-family:var(--display);font-size:1.5rem;color:var(--red);width:2.4rem;flex:none}
+.dstep span{font-weight:700;font-size:1rem;display:block}
+.dstep small{color:var(--grey);font-size:.88rem;display:block}
+
+/* order */
+.order{background:var(--red);color:var(--cream);padding:clamp(3.5rem,8vh,5.5rem) 0;position:relative;overflow:hidden}
+.order::before{content:"PIZZA";position:absolute;font-family:var(--display);font-size:clamp(10rem,28vw,24rem);line-height:.8;color:rgba(17,17,16,.12);right:-2rem;bottom:-3rem;pointer-events:none}
+.order-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.order h2{font-size:clamp(2.5rem,6vw,4.8rem);max-width:12ch}
+.order p{max-width:28rem;color:rgba(243,236,223,.88);font-weight:500}
+.order .btn{background:var(--black);border-color:var(--black);color:var(--cream)}
+.order .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--black)}
+
+/* find */
+.find{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.find-card{border:2px solid rgba(243,236,223,.16);padding:clamp(1.8rem,4vw,2.8rem);background:var(--black-2)}
+.find-card h3{font-size:1.9rem;margin-bottom:1.1rem;color:var(--cream)}
+.find-card p{color:var(--grey);font-size:.95rem}
+.hours{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid rgba(243,236,223,.12);font-size:.93rem}
+.hours:last-child{border-bottom:0}
+.hours span{color:var(--grey)}
+.hours b{font-weight:700}
+.map-line{margin-top:1.4rem;display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+
+footer{padding:2rem 0 2.6rem;border-top:1px solid rgba(243,236,223,.12);font-size:.82rem;color:var(--grey);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{font-family:var(--display);font-size:1.15rem;color:var(--cream);letter-spacing:.05em;text-transform:uppercase;font-weight:400}
+
+.back-pill{position:fixed;left:1.1rem;bottom:1.1rem;z-index:70;display:inline-flex;align-items:center;gap:.45rem;background:rgba(17,17,16,.85);color:var(--cream);border:1px solid rgba(243,236,223,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem 1rem;border-radius:999px;font-size:.76rem;font-weight:600;transition:.25s}
+.back-pill:hover{background:var(--red);border-color:var(--red)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .menu-grid{grid-template-columns:1fr;gap:0}
+  .dough,.find{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .nav .btn{display:none}
+  .menu-btn{display:flex}
+  .dough-img{max-width:540px}
+}
+@media (max-width:560px){
+  .sticker{top:5.8rem;right:1rem}
+  .hero h1{font-size:clamp(3rem,15vw,5rem)}
+  .pizza{gap:.8rem}
+  .pizza h3{font-size:1.3rem}
+  .pizza-price{font-size:1.35rem}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><i></i>Forno Nero</a>
+  <nav><a href="#menu">Menu</a><a href="#dough">Our dough</a><a href="#find">Find us</a></nav>
+  <a href="#order" class="btn"><span>Order now</span></a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile" id="mobile"><a href="#menu">Menu</a><a href="#dough">Our dough</a><a href="#find">Find us</a></div>
+<a class="back-pill" href="../../index.html">← All templates</a>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="sticker" aria-hidden="true">Wood<br>fired<br>est. 2009</div>
+    <div class="wrap hero-inner">
+      <h1>Pizza the way<br><span>fire intended.</span></h1>
+      <div class="hero-row">
+        <div>
+          <p>Slow-fermented dough, San Marzano tomatoes and a blistering 480°C oak oven. Blistered, smoky, impossibly soft — in 90 seconds flat.</p>
+          <div class="hero-actions">
+            <a href="#order" class="btn"><span>Order now</span></a>
+            <a href="#menu" class="btn btn-ghost"><span>See the menu</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="marq-track">
+      <b>Margherita</b>✦<b>Diavola</b>✦<b>Funghi</b>✦<b>Calzone</b>✦<b>Nduja</b>✦<b>Tiramisù</b>✦
+      <b>Margherita</b>✦<b>Diavola</b>✦<b>Funghi</b>✦<b>Calzone</b>✦<b>Nduja</b>✦<b>Tiramisù</b>✦
+    </div>
+  </div>
+
+  <section class="section menu-sec" id="menu">
+    <div class="wrap">
+      <div class="menu-head reveal">
+        <div><span class="tag">The menu board</span><h2>Straight from<br>the oven.</h2></div>
+        <p>Every pizza is stretched by hand and fired to order. Gluten-free bases available every day — just ask.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="pizza reveal"><span class="pizza-num">01</span><div class="pizza-body"><div class="pizza-top"><h3>Margherita<span class="chip red">Most loved</span></h3><span class="pizza-price">$13</span></div><p>San Marzano tomato, fior di latte, fresh basil, extra-virgin olive oil.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">02</span><div class="pizza-body"><div class="pizza-top"><h3>Diavola</h3><span class="pizza-price">$16</span></div><p>Spicy salami, tomato, mozzarella, chilli honey, hot oil.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">03</span><div class="pizza-body"><div class="pizza-top"><h3>Funghi e Tartufo</h3><span class="pizza-price">$18</span></div><p>Wild mushrooms, taleggio, thyme, black truffle cream.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">04</span><div class="pizza-body"><div class="pizza-top"><h3>Nduja &amp; Stracciatella</h3><span class="pizza-price">$18</span></div><p>Spicy nduja, creamy stracciatella, roasted red pepper, basil.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">05</span><div class="pizza-body"><div class="pizza-top"><h3>Quattro Formaggi</h3><span class="pizza-price">$17</span></div><p>Mozzarella, gorgonzola, fontina, parmesan, cracked black pepper.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">06</span><div class="pizza-body"><div class="pizza-top"><h3>Calzone Classico<span class="chip">New</span></h3><span class="pizza-price">$17</span></div><p>Ricotta, cotto ham, mozzarella, parmesan, folded and baked.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">07</span><div class="pizza-body"><div class="pizza-top"><h3>Garlic Knots</h3><span class="pizza-price">$7</span></div><p>Wood-oven dough knots, garlic butter, parmesan, marinara dip.</p></div></div>
+        <div class="pizza reveal"><span class="pizza-num">08</span><div class="pizza-body"><div class="pizza-top"><h3>Tiramisù</h3><span class="pizza-price">$9</span></div><p>Espresso-soaked savoiardi, mascarpone, cocoa.</p></div></div>
+      </div>
+      <div class="menu-foot reveal">
+        <a href="#order" class="btn" style="background:var(--black);color:var(--cream);border-color:var(--black)"><span>Order for pickup</span></a>
+        <p>Dine-in · Takeaway · Delivery within 5 km</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dough">
+    <div class="wrap dough">
+      <div class="dough-img reveal"><img src="../../assets/img/forno-side.jpg" alt="Pizza going into a blazing wood-fired oven" loading="lazy"></div>
+      <div class="reveal">
+        <span class="tag">The secret</span>
+        <h2>72 hours<br>in the <em>making.</em></h2>
+        <p>Great pizza is mostly patience. Our dough rests and slowly ferments for three days before it ever meets the fire. That is where the flavour, the lightness and the crunch come from.</p>
+        <div class="dough-steps">
+          <div class="dstep"><b>01</b><div><span>Slow dough</span><small>Three-day cold ferment, just flour, water, salt and yeast.</small></div></div>
+          <div class="dstep"><b>02</b><div><span>Oak fire</span><small>Our oven runs at 480°C. Ninety seconds and it is done.</small></div></div>
+          <div class="dstep"><b>03</b><div><span>Your table</span><small>Served straight from the peel, or boxed hot for the road.</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap order-inner reveal">
+      <h2>Hungry yet? Get it hot.</h2>
+      <p>Call ahead for pickup or order delivery straight to your door. Open seven nights a week.</p>
+      <a href="tel:5550148899" class="btn"><span>Call (555) 014-8899</span></a>
+    </div>
+  </section>
+
+  <section class="section" id="find">
+    <div class="wrap find">
+      <div class="find-card reveal">
+        <span class="tag">Find us</span>
+        <h3>42 Kiln Street,<br>Old Mill District</h3>
+        <p>Corner of Kiln and Foundry, next to the old brick works. Street parking after 6 pm.</p>
+        <a class="map-line" href="#">Open in maps →</a>
+      </div>
+      <div class="find-card reveal">
+        <span class="tag">Hours</span>
+        <h3>Open late, every night</h3>
+        <div class="hours"><span>Monday – Thursday</span><b>12 pm – 10 pm</b></div>
+        <div class="hours"><span>Friday – Saturday</span><b>12 pm – 11:30 pm</b></div>
+        <div class="hours"><span>Sunday</span><b>12 pm – 9:30 pm</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;width:100%">
+    <b>Forno Nero</b>
+    <span>42 Kiln Street, Old Mill District · (555) 014-8899</span>
+    <span>© 2026 Forno Nero · Template demo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function scroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  addEventListener('scroll',scroll,{passive:true});scroll();
+  var btn=document.querySelector('.menu-btn'),mob=document.getElementById('mobile');
+  btn.addEventListener('click',function(){
+    var open=mob.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+  });
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');btn.classList.remove('open');document.body.style.overflow=''})});
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
