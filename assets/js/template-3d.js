@@ -179,3 +179,16 @@
     requestAnimationFrame(tick);
   }
 })();
+
+/* Load the 3D seating plan layer (styles + script) next to this file */
+(function(){
+  var s = document.currentScript || document.querySelector('script[src*="template-3d.js"]');
+  if(!s) return;
+  var base = s.src.replace(/js\/template-3d\.js.*$/, '');
+  var l = document.createElement('link');
+  l.rel = 'stylesheet'; l.href = base + 'css/template-seating.css';
+  document.head.appendChild(l);
+  var j = document.createElement('script');
+  j.src = base + 'js/template-seating.js';
+  document.body.appendChild(j);
+})();
