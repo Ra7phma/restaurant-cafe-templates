@@ -1,0 +1,62 @@
+/* ---------- Premium pass: editorial finish ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px 140px}
+h1,h2,h3,.hero-stats strong,.plan-price strong,.summary-total strong{font-optical-sizing:auto}
+.hero-stats strong,.plan-price strong,.summary-total strong{font-variant-numeric:tabular-nums}
+.nav{transition:padding .3s cubic-bezier(0.32,0.72,0,1), background .3s ease}
+.nav.is-scrolled{padding-top:.5rem;padding-bottom:.5rem;background:rgba(245,240,230,.96)}
+
+/* Scroll reveals: only when JS is on, so content never hides without it */
+.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(0.32,0.72,0,1) var(--d,0ms), transform .7s cubic-bezier(0.32,0.72,0,1) var(--d,0ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* Hover and press: 150ms ease for colour, ease-out for lift */
+.btn:active{transform:scale(.97);transition-duration:.1s}
+.card{transition:transform .5s cubic-bezier(0.32,0.72,0,1), box-shadow .5s ease}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift)}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(23,20,15,.34),rgba(23,20,15,0) 46%);opacity:0;transition:opacity .4s ease;pointer-events:none}
+.card:hover .card-media::after{opacity:1}
+.card-media img{transition:transform .7s cubic-bezier(0.32,0.72,0,1)}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-open{transition:transform .35s cubic-bezier(0.32,0.72,0,1), background .2s ease}
+.card:hover .card-open{transform:translateY(-2px)}
+.plan{transition:transform .45s cubic-bezier(0.32,0.72,0,1), box-shadow .45s ease}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-card)}
+.plan.is-pop:hover{transform:translateY(-12px);box-shadow:var(--shadow-lift)}
+.faq-list details{transition:box-shadow .3s ease}
+.faq-list details:hover{box-shadow:inset 0 0 0 1px var(--ink-soft)}
+
+/* Entrance: hero copy settles first (anticipation, staging), plates follow with overlap */
+@keyframes settle{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes plate{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:none}}
+.hero > div:first-child > *{animation:settle .8s cubic-bezier(0.32,0.72,0,1) both}
+.hero > div:first-child > *:nth-child(1){animation-delay:.05s}
+.hero > div:first-child > *:nth-child(2){animation-delay:.12s}
+.hero > div:first-child > *:nth-child(3){animation-delay:.2s}
+.hero > div:first-child > *:nth-child(4){animation-delay:.28s}
+.hero > div:first-child > *:nth-child(5){animation-delay:.34s}
+.hero > div:first-child > *:nth-child(6){animation-delay:.4s}
+.hero > div:first-child > *:nth-child(7){animation-delay:.46s}
+.hero-art figure{animation:plate .9s cubic-bezier(0.32,0.72,0,1) both}
+.hero-art .art-a{animation-delay:.16s}
+.hero-art figure:nth-of-type(2){animation-delay:.28s}
+.hero-art figure:nth-of-type(3){animation-delay:.38s}
+.hero-art figcaption{animation:settle .7s cubic-bezier(0.32,0.72,0,1) .62s both}
+.confirm.show{animation:settle .5s cubic-bezier(0.32,0.72,0,1) both}
+
+/* Trust ticker: constant linear loop, pauses on hover */
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.trust-track{display:flex;width:max-content;animation:ticker 34s linear infinite;will-change:transform}
+.trust:hover .trust-track{animation-play-state:paused}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .hero > div:first-child > *,.hero-art figure,.hero-art figcaption,.confirm.show,.trust-track{animation:none}
+  .btn:active,.card:hover,.plan:hover,.plan.is-pop:hover,.card:hover .card-media img,.card:hover .card-open{transform:none}
+}
+
+/* Overrides to shop.css: display type, trust ticker, field focus */
+.hero h1{font-size:clamp(3rem,6.2vw,6rem);line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(2.2rem,4.8vw,4rem);letter-spacing:-.03em}
+.trust{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.trust-row{flex-wrap:nowrap;justify-content:flex-start;padding-right:2.2rem;white-space:nowrap;flex:none}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(226,85,43,.12)}
