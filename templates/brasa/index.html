@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Brasa — Street Tacos &amp; Grill</title>
+<meta name="description" content="La Brasa is a street food truck serving tacos, tortas and elote. Find the truck each week, see the menu, or book us for your event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d7b79; --teal-dark:#095d5c; --yellow:#ffd23f; --coral:#ff5b4a; --cream:#fff6e5; --ink:#191714;
+  --display:"Archivo Black", Impact, sans-serif; --body:"DM Sans", system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--coral);color:var(--cream)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.01em;text-transform:uppercase}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3.2rem)}
+.tag{display:inline-block;background:var(--ink);color:var(--cream);font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;margin-bottom:1.1rem;transform:rotate(-2deg)}
+.tag.yellow{background:var(--yellow);color:var(--ink)}
+.tag.coral{background:var(--coral);color:var(--cream)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:800;font-size:.92rem;border:2.5px solid var(--ink);cursor:pointer;transition:.2s ease;box-shadow:4px 4px 0 var(--ink);background:var(--yellow);color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-coral{background:var(--coral);color:var(--cream)}
+.btn-cream{background:var(--cream);color:var(--ink)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1rem clamp(1.2rem,4vw,3.2rem);transition:.3s}
+.nav.scrolled{background:rgba(255,246,229,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2px 0 var(--ink)}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em}
+.brand-mark{width:42px;height:42px;border-radius:50%;background:var(--coral);border:2.5px solid var(--ink);display:grid;place-items:center;color:var(--cream);font-size:1.15rem;transform:rotate(-8deg)}
+.nav nav{display:flex;gap:1.8rem;font-weight:800;font-size:.92rem}
+.nav nav a{padding:.2rem 0;border-bottom:2.5px solid transparent}
+.nav nav a:hover{border-color:var(--coral)}
+.nav .btn{padding:.65rem 1.3rem;font-size:.84rem;box-shadow:3px 3px 0 var(--ink)}
+.menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:.4rem;z-index:60}
+.menu-btn span{width:26px;height:2.5px;background:var(--ink);transition:.3s}
+.menu-btn.open span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-btn.open span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.mobile{position:fixed;inset:0;z-index:45;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;font-family:var(--display);font-size:2.1rem;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile.open{opacity:1;pointer-events:auto}
+
+/* hero */
+.hero{background:var(--yellow);padding:clamp(7.5rem,15vh,9.5rem) 0 0;position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(25,23,20,.16) 1.6px, transparent 1.6px);background-size:26px 26px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding-bottom:clamp(2.5rem,7vh,4.5rem)}
+.hero h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.92;margin-bottom:1.5rem}
+.hero h1 span{color:var(--coral);-webkit-text-stroke:2px var(--ink);display:inline-block;transform:rotate(-2deg)}
+.hero p{font-size:1.07rem;font-weight:600;max-width:29rem;margin-bottom:2rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-visual{position:relative}
+.hero-frame{border:3px solid var(--ink);border-radius:30px;overflow:hidden;aspect-ratio:4/3.5;box-shadow:9px 9px 0 var(--ink);transform:rotate(2deg);background:var(--cream)}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;left:-22px;top:-22px;width:118px;height:118px;border-radius:50%;background:var(--teal);color:var(--cream);border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:.9rem;line-height:1.1;transform:rotate(-14deg);box-shadow:4px 4px 0 var(--ink);z-index:2}
+.hero-chip{position:absolute;right:-10px;bottom:-18px;background:var(--cream);border:2.5px solid var(--ink);border-radius:14px;padding:.65rem 1rem;font-weight:800;font-size:.86rem;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);z-index:2}
+.hero-chip span{color:var(--teal)}
+
+/* marquee */
+.marq{background:var(--coral);color:var(--cream);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:.9rem 0;overflow:hidden;white-space:nowrap}
+.marq-track{display:inline-flex;gap:1.8rem;align-items:center;font-family:var(--display);font-size:1.35rem;text-transform:uppercase;animation:slide 24s linear infinite}
+.marq-track i{font-style:normal;color:var(--yellow)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{scroll-margin-top:80px}
+.section{padding:clamp(4.5rem,10vh,7rem) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2.3rem,5vw,3.9rem);max-width:16ch}
+.sec-head p{font-weight:600;max-width:24rem;color:#4e4a44}
+
+/* menu */
+.menu-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.menu-box{border:2.5px solid var(--ink);border-radius:24px;padding:1.6rem 1.5rem;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.menu-box:nth-child(2){background:var(--yellow)}
+.menu-box:nth-child(3){background:#d8efec}
+.menu-box h3{font-size:1.6rem;margin-bottom:1.1rem}
+.menu-item{display:flex;gap:.9rem;align-items:baseline;padding:.7rem 0;border-bottom:2px dashed rgba(25,23,20,.18)}
+.menu-item:last-child{border-bottom:0;padding-bottom:0}
+.menu-item div{flex:1}
+.menu-item b{font-weight:800;font-size:.98rem;display:block;line-height:1.25}
+.menu-item small{font-size:.82rem;color:#5c574f;font-weight:600;display:block;line-height:1.4}
+.menu-item em{font-family:var(--display);font-style:normal;font-size:1.05rem;white-space:nowrap}
+.menu-note{margin-top:1.6rem;font-weight:700;font-size:.9rem;color:#5c574f;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+
+/* schedule */
+.schedule{background:var(--teal);color:var(--cream);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+.schedule::after{content:"🌮";position:absolute;right:-20px;bottom:-50px;font-size:13rem;opacity:.14;transform:rotate(-16deg)}
+.day{display:grid;grid-template-columns:9rem 1fr auto;gap:1rem;align-items:center;padding:1.15rem 0;border-bottom:2px solid rgba(255,246,229,.22);position:relative;z-index:1}
+.day:first-of-type{border-top:2px solid rgba(255,246,229,.22)}
+.day b{font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;color:var(--yellow)}
+.day span{font-weight:700;font-size:1rem}
+.day small{display:block;font-weight:500;color:rgba(255,246,229,.72);font-size:.85rem}
+.day em{font-style:normal;font-weight:800;font-size:.86rem;background:var(--cream);color:var(--teal-dark);padding:.35rem .85rem;border-radius:999px;white-space:nowrap}
+.schedule-foot{margin-top:1.8rem;font-weight:700;font-size:.95rem;position:relative;z-index:1}
+.schedule-foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* book */
+.book{background:var(--coral);color:var(--cream);border-top:3px solid var(--ink);position:relative;overflow:hidden}
+.book-inner{display:flex;justify-content:space-between;align-items:center;gap:2.5rem;flex-wrap:wrap;position:relative;z-index:1}
+.book h2{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:14ch}
+.book p{max-width:26rem;font-weight:600;color:rgba(255,246,229,.9)}
+.book .btn{background:var(--cream);color:var(--ink)}
+
+footer{padding:2rem 0 2.6rem;font-size:.86rem;font-weight:600;color:#5c574f}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{font-family:var(--display);color:var(--ink);font-size:1.1rem;text-transform:uppercase}
+
+.back-pill{position:fixed;left:1.1rem;bottom:1.1rem;z-index:70;display:inline-flex;align-items:center;gap:.45rem;background:rgba(25,23,20,.88);color:var(--cream);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem 1rem;border-radius:999px;font-size:.76rem;font-weight:700;transition:.25s;border:1.5px solid rgba(255,246,229,.25)}
+.back-pill:hover{background:var(--coral)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:540px;margin:0 auto;width:100%}
+  .menu-boxes{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .nav .btn{display:none}
+  .menu-btn{display:flex}
+}
+@media (max-width:600px){
+  .day{grid-template-columns:6.2rem 1fr;gap:.5rem}
+  .day em{grid-column:2;justify-self:start;margin-top:.15rem}
+  .sticker{width:96px;height:96px;font-size:.76rem;left:-10px;top:-14px}
+  .hero-chip{right:0}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="brand-mark">LB</span>La Brasa</a>
+  <nav><a href="#menu">Menu</a><a href="#find">Find the truck</a><a href="#book">Catering</a></nav>
+  <a href="#book" class="btn btn-coral">Book the truck</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile" id="mobile"><a href="#menu">Menu</a><a href="#find">Find the truck</a><a href="#book">Catering</a></div>
+<a class="back-pill" href="../../index.html">← All templates</a>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Street tacos · Grill on wheels</span>
+        <h1>Tacos with<br><span>sunshine in them.</span></h1>
+        <p>Charred over open flame, wrapped warm, and handed straight from our window. Follow the yellow truck — or bring us to your party.</p>
+        <div class="hero-actions">
+          <a href="#find" class="btn">Find the truck</a>
+          <a href="#menu" class="btn btn-cream">See the menu</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame"><img src="../../assets/img/brasa-hero.jpg" alt="Colourful street tacos with lime and salsa" fetchpriority="high"></div>
+        <div class="sticker">fresh<br>daily<br>¡vamos!</div>
+        <div class="hero-chip">Open today <span>· until sold out</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="marq-track">
+      <span>Al pastor</span><i>✦</i><span>Birria</span><i>✦</i><span>Elote</span><i>✦</i><span>Tortas</span><i>✦</i><span>Aguas frescas</span><i>✦</i>
+      <span>Al pastor</span><i>✦</i><span>Birria</span><i>✦</i><span>Elote</span><i>✦</i><span>Tortas</span><i>✦</i><span>Aguas frescas</span><i>✦</i>
+    </div>
+  </div>
+
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="tag yellow">The menu</span><h2>Small menu. Big flavours.</h2></div>
+        <p>Everything is made to order and assembled in front of you. Cash and card welcome.</p>
+      </div>
+      <div class="menu-boxes">
+        <div class="menu-box reveal">
+          <h3>Tacos <small style="font-family:var(--body);font-weight:600;text-transform:none;font-size:.85rem">2 for $8</small></h3>
+          <div class="menu-item"><div><b>Al Pastor</b><small>Marinated pork, pineapple, onion, coriander</small></div><em>$8</em></div>
+          <div class="menu-item"><div><b>Birria Beef</b><small>Slow-braised, melted cheese, consommé dip</small></div><em>$10</em></div>
+          <div class="menu-item"><div><b>Carnitas</b><small>Crispy pork, pickled onion, salsa verde</small></div><em>$8</em></div>
+          <div class="menu-item"><div><b>Mushroom</b><small>Smoked mushrooms, salsa roja, vegan crema</small></div><em>$7.5</em></div>
+          <div class="menu-item"><div><b>Baja Fish</b><small>Crisp fish, slaw, chipotle mayo, lime</small></div><em>$9</em></div>
+        </div>
+        <div class="menu-box reveal">
+          <h3>Sides <small style="font-family:var(--body);font-weight:600;text-transform:none;font-size:.85rem">Share or not</small></h3>
+          <div class="menu-item"><div><b>Elote</b><small>Grilled corn, cotija, chilli, lime crema</small></div><em>$5</em></div>
+          <div class="menu-item"><div><b>Chips &amp; Guacamole</b><small>Freshly smashed, warm tortilla chips</small></div><em>$7</em></div>
+          <div class="menu-item"><div><b>Rice &amp; Beans</b><small>Mexican rice, pinto beans, cheese</small></div><em>$6</em></div>
+          <div class="menu-item"><div><b>Torta</b><small>Stuffed roll, your choice of filling</small></div><em>$11</em></div>
+        </div>
+        <div class="menu-box reveal">
+          <h3>Drinks <small style="font-family:var(--body);font-weight:600;text-transform:none;font-size:.85rem">Ice cold</small></h3>
+          <div class="menu-item"><div><b>Agua de Jamaica</b><small>Hibiscus, lightly sweet</small></div><em>$4</em></div>
+          <div class="menu-item"><div><b>Horchata</b><small>Rice, cinnamon, vanilla</small></div><em>$4.5</em></div>
+          <div class="menu-item"><div><b>Mexican Coca-Cola</b><small>Glass bottle, cane sugar</small></div><em>$4</em></div>
+          <div class="menu-item"><div><b>Sparkling Lime</b><small>Lime, soda, a pinch of salt</small></div><em>$3.5</em></div>
+        </div>
+      </div>
+      <p class="menu-note reveal">🌱 Vegan options every day · 🌶️ Extra hot salsa on request · 🥡 Everything available to take away</p>
+    </div>
+  </section>
+
+  <section class="section schedule" id="find">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="tag yellow">Find the truck</span><h2 style="color:var(--cream)">Where we park this week.</h2></div>
+        <p style="color:rgba(255,246,229,.82)">We move around the city. Check this page each Monday — or follow us for last-minute spots.</p>
+      </div>
+      <div class="reveal">
+        <div class="day"><b>Mon – Tue</b><div><span>Harbourside Market</span><small>Pier 4, next to the old fish hall</small></div><em>12 – 8 pm</em></div>
+        <div class="day"><b>Wed – Thu</b><div><span>Old Mill Plaza</span><small>By the fountain, 2nd Street</small></div><em>12 – 9 pm</em></div>
+        <div class="day"><b>Friday</b><div><span>Art Walk Night Market</span><small>Gallery Lane, between 5th and 7th</small></div><em>5 – 11 pm</em></div>
+        <div class="day"><b>Sat – Sun</b><div><span>Riverside Park</span><small>South lawn, near the skate bowl</small></div><em>12 – 8 pm</em></div>
+      </div>
+      <p class="schedule-foot reveal">Follow the daily spot: <a href="#">@labrasatruck</a> · Or text "TACOS" to (555) 014-9001</p>
+    </div>
+  </section>
+
+  <section class="section book" id="book">
+    <div class="wrap book-inner reveal">
+      <div>
+        <span class="tag">Parties &amp; events</span>
+        <h2>Bring the truck to your party.</h2>
+        <p>Birthdays, weddings, office lunches. We park, cook and serve from 30 to 300 guests — you just enjoy the evening.</p>
+      </div>
+      <a href="mailto:hello@labrasatruck.com?subject=Book%20the%20truck" class="btn">Book the truck →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>La Brasa</b>
+    <span>hello@labrasatruck.com · (555) 014-9001 · @labrasatruck</span>
+    <span>© 2026 La Brasa · Template demo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function scroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  addEventListener('scroll',scroll,{passive:true});scroll();
+  var btn=document.querySelector('.menu-btn'),mob=document.getElementById('mobile');
+  btn.addEventListener('click',function(){
+    var open=mob.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+  });
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');btn.classList.remove('open');document.body.style.overflow=''})});
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
