@@ -8,7 +8,7 @@ A showcase of six complete website templates for restaurants, cafés, bakeries a
 
 ```
 .
-├── index.html               ← Portfolio / gallery page with filters
+├── index.html               ← Portfolio / gallery page (filters, pricing, FAQ)
 ├── assets/
 │   ├── css/showcase.css     ← Styles for the gallery page
 │   ├── js/showcase.js       ← Filters, mobile nav, scroll reveal
@@ -58,6 +58,7 @@ To make them real, connect them to a form service (Formspree, Basin, Netlify For
 ## Photos & content
 
 All names, menus, prices, reviews and addresses are fictional demo content.
+The package prices in the Pricing section (€490 / €890 / €1,900) are examples — change them to your own before you share the site with clients.
 The photos were generated as placeholders — replace them with real photos of the client's food and space before going live.
 
 ## License

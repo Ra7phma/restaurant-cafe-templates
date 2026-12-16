@@ -34,15 +34,24 @@
   // Template filters
   var filters = document.querySelectorAll('.filter');
   var cards = document.querySelectorAll('#grid .card');
+  var filterStatus = document.getElementById('filterStatus');
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.getAttribute('data-filter');
-      filters.forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
+      var shown = 0;
+      filters.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       cards.forEach(function (card) {
         var show = cat === 'all' || card.getAttribute('data-cat') === cat;
         card.classList.toggle('is-hidden', !show);
+        if (show) shown++;
       });
+      if (filterStatus) {
+        filterStatus.textContent = shown + (shown === 1 ? ' template shown' : ' templates shown');
+      }
     });
   });
 

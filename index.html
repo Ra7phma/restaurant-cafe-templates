@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mise Studio — Restaurant & Café Website Templates</title>
 <meta name="description" content="A hand-crafted collection of website templates for restaurants, cafés, bakeries and food businesses. Pick a design, we make it yours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317140f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23fbf7ef' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mise Studio — Restaurant &amp; Café Website Templates">
+<meta property="og:description" content="Six ready-made website designs for restaurants, cafés, bakeries and food trucks. Pick one, we make it yours.">
+<meta property="og:url" content="https://ra7phma.github.io/restaurant-cafe-templates/">
+<meta property="og:image" content="https://ra7phma.github.io/restaurant-cafe-templates/assets/img/saffron-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/showcase.css">
 </head>
 <body>
+
+<a class="skip-link" href="#top">Skip to content</a>
 
 <header class="nav" id="nav">
   <a href="#top" class="logo">
@@ -20,7 +29,8 @@
   <nav class="nav-links">
     <a href="#templates">Templates</a>
     <a href="#included">What's included</a>
-    <a href="#process">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <a href="#contact" class="btn btn-dark nav-cta">Get a website</a>
   <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
@@ -32,6 +42,8 @@
   <a href="#templates">Templates</a>
   <a href="#included">What's included</a>
   <a href="#process">How it works</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
   <a href="#contact" class="btn btn-dark">Get a website</a>
 </div>
 
@@ -82,13 +94,14 @@
       <p class="section-note">Every template is a complete, live website. Click any card to open the full demo — then imagine it with your name on it.</p>
     </div>
 
-    <div class="filters" role="tablist" aria-label="Filter templates">
-      <button class="filter is-active" data-filter="all">All <span>6</span></button>
-      <button class="filter" data-filter="restaurant">Restaurant <span>2</span></button>
-      <button class="filter" data-filter="cafe">Café <span>1</span></button>
-      <button class="filter" data-filter="bakery">Bakery <span>1</span></button>
-      <button class="filter" data-filter="street">Street food <span>1</span></button>
+    <div class="filters" role="group" aria-label="Filter templates">
+      <button class="filter is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="grid">All <span>6</span></button>
+      <button class="filter" type="button" data-filter="restaurant" aria-pressed="false" aria-controls="grid">Restaurant <span>2</span></button>
+      <button class="filter" type="button" data-filter="cafe" aria-pressed="false" aria-controls="grid">Café <span>1</span></button>
+      <button class="filter" type="button" data-filter="bakery" aria-pressed="false" aria-controls="grid">Bakery <span>1</span></button>
+      <button class="filter" type="button" data-filter="street" aria-pressed="false" aria-controls="grid">Street food <span>1</span></button>
     </div>
+    <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
 
     <div class="grid" id="grid">
 
@@ -285,6 +298,102 @@
     </div>
   </section>
 
+  <!-- PRICING -->
+  <section class="section pricing" id="pricing">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Simple pricing</p>
+        <h2>One price. No surprises.</h2>
+      </div>
+      <p class="section-note">Pick the level that fits. Every project gets a fixed quote before we start, so you always know what you pay.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card reveal">
+        <p class="price-tag">Starter</p>
+        <h3>Your template, live</h3>
+        <p class="price-amount"><small>from</small> €490</p>
+        <p class="price-for">For cafés, food trucks and small kitchens with one location.</p>
+        <ul class="price-list">
+          <li>One template of your choice</li>
+          <li>Your name, logo, colours and photos</li>
+          <li>Menu, opening hours and address</li>
+          <li>Contact and social links</li>
+          <li>Looks sharp on phones and desktops</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:hello@example.com?subject=Starter%20website">Ask about Starter</a>
+      </article>
+      <article class="price-card featured reveal">
+        <span class="price-flag">Most popular</span>
+        <p class="price-tag">Full table</p>
+        <h3>Template plus setup</h3>
+        <p class="price-amount"><small>from</small> €890</p>
+        <p class="price-for">For busy restaurants that want bookings and their own domain.</p>
+        <ul class="price-list">
+          <li>Everything in Starter</li>
+          <li>Booking or order form sent to your email or WhatsApp</li>
+          <li>Your own domain bought and set up</li>
+          <li>Photo clean-up and cropping</li>
+          <li>Two rounds of small changes</li>
+          <li>Google title and description set up</li>
+        </ul>
+        <a class="btn btn-cream" href="mailto:hello@example.com?subject=Full%20table%20website">Ask about Full table</a>
+      </article>
+      <article class="price-card reveal">
+        <p class="price-tag">Bespoke</p>
+        <h3>A site made only for you</h3>
+        <p class="price-amount"><small>from</small> €1,900</p>
+        <p class="price-for">For new openings or brands that want their own look.</p>
+        <ul class="price-list">
+          <li>A design made for your brand, not from a template</li>
+          <li>Up to five pages</li>
+          <li>Help with menu and story text</li>
+          <li>Online booking or ordering tool connected</li>
+          <li>30 days of launch support</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:hello@example.com?subject=Bespoke%20website">Ask about Bespoke</a>
+      </article>
+    </div>
+    <p class="price-note">Prices are a starting point. A full menu, more pages or extra photos may change the quote — we tell you before we begin.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="faq-wrap">
+      <div class="faq-copy">
+        <p class="eyebrow"><span class="dot"></span> Good questions</p>
+        <h2>You ask.<br>We answer.</h2>
+        <p class="lead">Still unsure about something? Send a short message. We answer the same day.</p>
+        <a class="btn btn-dark" href="#contact">Ask us anything</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Do I need to know how to code?</summary>
+          <p>No. You send your menu, photos and hours. We build the site and put it online. Later changes go through us, or we show you the few places to edit.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How long does it take?</summary>
+          <p>Most template sites go live in one or two days after we get your details. A bespoke site takes about two weeks.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I use my own photos?</summary>
+          <p>Yes. Phone photos are fine. We crop and brighten them, and keep them small so your site still loads fast.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Will people find me on Google?</summary>
+          <p>We add clear titles, headings and descriptions to every page. We also link your site to your Google Business profile, so local searches can find you.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What do you need from me to start?</summary>
+          <p>Your logo, a few food photos, your menu, opening hours and address. A phone photo of your paper menu is enough.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What happens after launch?</summary>
+          <p>Small text and photo changes are free for 30 days. After that, we can agree a small monthly care plan or bill each change by the hour.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="cta" id="contact">
     <div class="cta-inner">
@@ -315,6 +424,8 @@
       <a href="#templates">Templates</a>
       <a href="#included">What's included</a>
       <a href="#process">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
