@@ -137,8 +137,9 @@ footer b{font-family:var(--display);color:var(--ink);font-size:1.1rem;text-trans
 }
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="../../assets/css/template-3d.css">
 </head>
-<body>
+<body data-t3d="brasa">
 
 <header class="nav" id="nav">
   <a href="#top" class="brand"><span class="brand-mark">LB</span>La Brasa</a>
@@ -258,10 +259,11 @@ footer b{font-family:var(--display);color:var(--ink);font-size:1.1rem;text-trans
   mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');btn.classList.remove('open');document.body.style.overflow=''})});
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(el){io.observe(el)});
   } else els.forEach(function(el){el.classList.add('in')});
 })();
 </script>
+<script src="../../assets/js/template-3d.js"></script>
 </body>
 </html>
