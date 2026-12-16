@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron &amp; Ember — Fine Dining Restaurant</title>
+<meta name="description" content="Saffron & Ember — a wood-fire restaurant serving a seasonal tasting menu in the heart of downtown. Reserve your table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0d0b; --ink-2:#171411; --cream:#f3ead9; --cream-soft:rgba(243,234,217,.72);
+  --gold:#c9a45c; --gold-soft:rgba(201,164,92,.35); --line:rgba(243,234,217,.16);
+  --display:"Cormorant Garamond", Georgia, serif; --body:"Jost", system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--ink);color:var(--cream);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+em{font-style:italic}
+::selection{background:var(--gold);color:var(--ink)}
+
+.kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;display:inline-flex;align-items:center;gap:1rem}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.6rem clamp(1.3rem,4vw,3.5rem);transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(15,13,11,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:1rem;padding-bottom:1rem;border-color:var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--display);font-weight:500;font-size:1.5rem;letter-spacing:.04em}
+.brand span{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:.3rem}
+.nav nav{display:flex;gap:2.2rem;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.nav nav a{position:relative;padding-bottom:3px;color:var(--cream-soft);transition:color .25s}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s}
+.nav nav a:hover{color:var(--cream)}
+.nav nav a:hover::after{width:100%}
+.nav .btn-outline{display:none}
+.menu-btn{display:none;flex-direction:column;gap:6px;background:none;border:0;padding:.4rem;z-index:60}
+.menu-btn span{width:26px;height:1px;background:var(--cream);transition:transform .3s}
+.menu-btn.open span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-btn.open span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mobile{position:fixed;inset:0;z-index:45;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;font-family:var(--display);font-size:2.2rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile.open{opacity:1;pointer-events:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 2.1rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;transition:all .3s ease}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn-solid{background:var(--gold);color:var(--ink)}
+.btn-solid:hover{background:var(--cream);border-color:var(--cream)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url("../../assets/img/saffron-hero.jpg") center/cover no-repeat;transform:scale(1.04);animation:slowZoom 22s ease-in-out infinite alternate}
+@keyframes slowZoom{to{transform:scale(1.14)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(15,13,11,.35) 0%, rgba(15,13,11,.72) 62%, rgba(15,13,11,.95) 100%)}
+.hero-inner{position:relative;z-index:2;padding:8.5rem 1.4rem 7rem;max-width:900px}
+.hero .kicker{justify-content:center;margin-bottom:1.6rem}
+.hero .kicker::after{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(3.2rem,9vw,7.2rem);line-height:.95;font-weight:300;margin-bottom:1.5rem}
+.hero p{max-width:34rem;margin:0 auto 2.5rem;font-size:1.02rem;color:var(--cream-soft);font-weight:300}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-foot{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:1rem;padding:1.4rem clamp(1.3rem,4vw,3.5rem);border-top:1px solid var(--line);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-soft)}
+.scroll-hint{position:absolute;left:50%;bottom:5.2rem;z-index:3;width:1px;height:52px;background:linear-gradient(var(--gold),transparent);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* story */
+.story{padding:clamp(5rem,12vh,9rem) clamp(1.3rem,4vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,7vw,7rem);align-items:center;max-width:1340px;margin:0 auto}
+.story-media{position:relative}
+.story-media::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold-soft);pointer-events:none}
+.story-media img{position:relative;width:100%;aspect-ratio:4/4.6;object-fit:cover;filter:saturate(.92)}
+.story-media figcaption{position:absolute;right:-1rem;bottom:-1.2rem;background:var(--ink);padding:.9rem 1.3rem;font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--gold);border:1px solid var(--line)}
+.story-copy .kicker{margin-bottom:1.4rem}
+.story-copy h2{font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.05;margin-bottom:1.6rem}
+.story-copy p{color:var(--cream-soft);margin-bottom:1.1rem;max-width:32rem}
+.sig{margin-top:2rem;display:flex;align-items:center;gap:1rem}
+.sig-line{width:44px;height:1px;background:var(--gold)}
+.sig b{font-family:var(--display);font-size:1.35rem;font-style:italic;font-weight:400}
+.sig small{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-soft)}
+
+/* menu */
+.menu{background:var(--cream);color:var(--ink);padding:clamp(5rem,11vh,8rem) clamp(1.3rem,4vw,3.5rem)}
+.menu-inner{max-width:1280px;margin:0 auto}
+.menu-head{text-align:center;max-width:640px;margin:0 auto clamp(3rem,6vh,4.5rem)}
+.menu-head .kicker{color:#9a7734;margin-bottom:1.2rem}
+.menu-head .kicker::before{background:#9a7734}
+.menu-head h2{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;margin-bottom:1.1rem}
+.menu-head p{color:#5c5347;font-size:.98rem}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,4rem)}
+.menu-col h3{font-size:1.75rem;font-style:italic;margin-bottom:.4rem}
+.menu-col .sub{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#9a7734;margin-bottom:1.6rem;display:block}
+.dish{display:flex;align-items:baseline;gap:.7rem;margin-bottom:1.15rem}
+.dish div{min-width:0}
+.dish b{font-family:var(--display);font-size:1.28rem;font-weight:500;letter-spacing:.01em;display:block;line-height:1.25}
+.dish small{display:block;font-size:.82rem;color:#6d6457;font-weight:300;line-height:1.45}
+.dish i{flex:1;border-bottom:1px dotted rgba(15,13,11,.3);transform:translateY(-4px)}
+.dish em{font-family:var(--display);font-size:1.2rem;font-style:normal;font-weight:500;color:#9a7734;white-space:nowrap}
+.menu-note{text-align:center;margin-top:clamp(2.5rem,5vh,3.5rem);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#6d6457}
+.menu-note b{color:var(--ink);font-weight:600}
+
+/* quote band */
+.band{position:relative;padding:clamp(5rem,12vh,8rem) 1.4rem;text-align:center;overflow:hidden}
+.band-bg{position:absolute;inset:0;background:url("../../assets/img/saffron-side.jpg") center/cover no-repeat;opacity:.28}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--ink),rgba(15,13,11,.35) 40%,rgba(15,13,11,.35) 60%,var(--ink))}
+.band blockquote{position:relative;z-index:2;max-width:900px;margin:0 auto;font-family:var(--display);font-size:clamp(1.8rem,3.8vw,3.1rem);font-style:italic;font-weight:300;line-height:1.25}
+.band blockquote::before{content:"“";display:block;font-size:4.5rem;line-height:.5;color:var(--gold);margin-bottom:1.2rem;font-style:normal}
+.band cite{position:relative;z-index:2;display:block;margin-top:1.6rem;font-style:normal;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+
+/* reserve */
+.reserve{padding:clamp(5rem,12vh,8.5rem) clamp(1.3rem,4vw,3.5rem);max-width:1340px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,7vw,6rem);align-items:start}
+.reserve-info .kicker{margin-bottom:1.4rem}
+.reserve-info h2{font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.05;margin-bottom:1.4rem}
+.reserve-info p{color:var(--cream-soft);max-width:28rem;margin-bottom:2.2rem}
+.detail{display:flex;gap:1.1rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.detail:last-of-type{border-bottom:1px solid var(--line)}
+.detail span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);flex:none;width:5.6rem}
+.detail p{margin:0;color:var(--cream);font-size:.95rem}
+form{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.6rem,4vw,2.8rem)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.2rem}
+.field label{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-soft)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:.65rem 0;font-weight:300;font-size:1rem;outline:none;border-radius:0;transition:border-color .25s;color-scheme:dark}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field select option{background:var(--ink-2);color:var(--cream)}
+form .btn{width:100%;margin-top:.6rem}
+.form-msg{margin-top:1rem;font-size:.9rem;color:var(--gold);display:none}
+.form-msg.show{display:block}
+.form-note{margin-top:.9rem;font-size:.76rem;color:var(--cream-soft);text-align:center}
+
+footer{padding:2.2rem clamp(1.3rem,4vw,3.5rem);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-soft)}
+footer b{font-family:var(--display);font-size:1rem;letter-spacing:.06em;color:var(--cream);text-transform:none}
+
+.back-pill{position:fixed;left:1.1rem;bottom:1.1rem;z-index:70;display:inline-flex;align-items:center;gap:.45rem;background:rgba(15,13,11,.82);color:var(--cream);border:1px solid rgba(243,234,217,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem 1rem;border-radius:999px;font-size:.76rem;letter-spacing:.06em;font-family:var(--body);transition:background .25s}
+.back-pill:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (min-width:761px){
+  .hero-foot{padding-left:11.5rem}
+}
+@media (max-width:960px){
+  .story,.reserve{grid-template-columns:1fr}
+  .menu-cols{grid-template-columns:1fr;gap:2.6rem}
+  .story-media{max-width:520px}
+}
+@media (max-width:760px){
+  .nav nav{display:none}
+  .menu-btn{display:flex}
+  .hero-foot{flex-direction:column;align-items:center;gap:.3rem;text-align:center;font-size:.64rem;padding-bottom:3.4rem}
+  .scroll-hint{display:none}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .hero-inner{padding-top:7.5rem}
+  .back-pill{bottom:.8rem;left:.8rem}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><b>Saffron &amp; Ember</b><span>Wood fire kitchen</span></a>
+  <nav>
+    <a href="#story">Our story</a>
+    <a href="#menu">Menu</a>
+    <a href="#reserve">Reservations</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a href="#reserve" class="btn" style="padding:.75rem 1.5rem">Reserve</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile" id="mobile">
+  <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#reserve">Reservations</a><a href="#visit">Visit</a>
+</div>
+
+<a class="back-pill" href="../../index.html">← All templates</a>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="kicker">Seasonal tasting menu · Downtown</span>
+      <h1>Fire, spice &amp;<br><em>slow evenings.</em></h1>
+      <p>A seven-course journey through smoke, saffron and the season's best. Cooked over open flame, served by candlelight.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn btn-solid">Reserve a table</a>
+        <a href="#menu" class="btn">View the menu</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+    <div class="hero-foot">
+      <span>Dinner · Tuesday to Sunday · 5 pm until late</span>
+      <span>18 Ember Lane, Downtown</span>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <figure class="story-media reveal">
+      <img src="../../assets/img/saffron-side.jpg" alt="Candle-lit dining room at Saffron & Ember" loading="lazy">
+      <figcaption>Our dining room, after dark</figcaption>
+    </figure>
+    <div class="story-copy reveal">
+      <span class="kicker">Our story</span>
+      <h2>Ten years around<br>one <em>fire.</em></h2>
+      <p>Saffron &amp; Ember began as a single wood oven and a stubborn idea: that dinner should be an event, not a transaction. Today we cook a seasonal tasting menu in a room built for lingering.</p>
+      <p>Every plate starts at the hearth. Local vegetables, day-boat fish and cuts aged in-house meet smoke, embers and a little patience. The menu changes with the market — the welcome never does.</p>
+      <div class="sig">
+        <span class="sig-line"></span>
+        <div><b>Nadia Rahman</b><small>Chef &amp; founder</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-inner">
+      <div class="menu-head reveal">
+        <span class="kicker">Autumn menu</span>
+        <h2>Seven courses,<br>one long <em>evening.</em></h2>
+        <p>Sample dishes from the current tasting menu. Dishes change with the season and the morning market.</p>
+      </div>
+      <div class="menu-cols">
+        <div class="menu-col reveal">
+          <h3>To begin</h3><span class="sub">Small plates</span>
+          <div class="dish"><div><b>Charred leek, hazelnut</b><small>Brown butter, aged sheep's cheese</small></div><i></i><em>16</em></div>
+          <div class="dish"><div><b>Saffron broth</b><small>Hand-pulled noodle, confit tomato</small></div><i></i><em>18</em></div>
+          <div class="dish"><div><b>Ember beetroot</b><small>Smoked yoghurt, dill oil, rye</small></div><i></i><em>15</em></div>
+          <div class="dish"><div><b>Day-boat crudo</b><small>Citrus, chilli, sea herbs</small></div><i></i><em>21</em></div>
+        </div>
+        <div class="menu-col reveal">
+          <h3>From the fire</h3><span class="sub">Mains</span>
+          <div class="dish"><div><b>Wood-fired duck breast</b><small>Spiced cherry, charred greens</small></div><i></i><em>38</em></div>
+          <div class="dish"><div><b>Whole sea bream</b><small>Fennel, lemon, brown butter</small></div><i></i><em>42</em></div>
+          <div class="dish"><div><b>Aged rib-eye for two</b><small>Bone marrow crust, smoked shallot</small></div><i></i><em>86</em></div>
+          <div class="dish"><div><b>Ember-roasted cauliflower</b><small>Saffron tahini, pomegranate, dukkah</small></div><i></i><em>27</em></div>
+        </div>
+        <div class="menu-col reveal">
+          <h3>To finish</h3><span class="sub">Sweet &amp; after</span>
+          <div class="dish"><div><b>Burnt honey custard</b><small>Cardamom cream, oat crumble</small></div><i></i><em>14</em></div>
+          <div class="dish"><div><b>Dark chocolate &amp; smoke</b><small>Sea salt, olive oil, toasted bread</small></div><i></i><em>15</em></div>
+          <div class="dish"><div><b>Fig leaf panna cotta</b><small>Poached fig, pistachio</small></div><i></i><em>13</em></div>
+          <div class="dish"><div><b>Chef's cheese trolley</b><small>Three cheeses, quince, walnut</small></div><i></i><em>19</em></div>
+        </div>
+      </div>
+      <p class="menu-note reveal"><b>Tasting menu · seven courses · $85 per guest</b> &nbsp;·&nbsp; Wine pairing +$45</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-bg" aria-hidden="true"></div>
+    <blockquote class="reveal">The kind of dinner you talk about the next morning — dark room, bright flavours, and a fire you can feel from your chair.</blockquote>
+    <cite class="reveal">— The City Table Review</cite>
+  </section>
+
+  <section class="reserve" id="reserve">
+    <div class="reserve-info reveal">
+      <span class="kicker">Reservations</span>
+      <h2>Save your seat<br>by the <em>fire.</em></h2>
+      <p>We take bookings up to 30 days ahead. For parties of seven or more, or private dining, please call us directly.</p>
+      <div class="detail"><span>Hours</span><p>Tuesday – Thursday · 5 pm – 11 pm<br>Friday – Saturday · 5 pm – midnight<br>Sunday · 12 pm – 9 pm</p></div>
+      <div class="detail"><span>Find us</span><p>18 Ember Lane, Downtown<br>Valet parking from 5 pm</p></div>
+      <div class="detail"><span>Call</span><p>(555) 014-8820</p></div>
+    </div>
+    <form id="reserveForm" class="reveal" novalidate>
+      <div class="f-row">
+        <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name" required></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="(555) 000-0000" required></div>
+      </div>
+      <div class="f-row">
+        <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+        <div class="field"><label for="guests">Guests</label>
+          <select id="guests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="field"><label for="time">Preferred time</label>
+          <select id="time"><option>5:30 pm</option><option>6:30 pm</option><option>7:30 pm</option><option>8:30 pm</option><option>9:30 pm</option></select>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com" required></div>
+      </div>
+      <button type="submit" class="btn btn-solid">Request reservation</button>
+      <p class="form-msg" id="formMsg">Thank you — your request is in. We will confirm by phone shortly.</p>
+      <p class="form-note">Demo form · no data is sent</p>
+    </form>
+  </section>
+</main>
+
+<footer id="visit">
+  <b>Saffron &amp; Ember</b>
+  <span>18 Ember Lane, Downtown · (555) 014-8820</span>
+  <span>© 2026 Saffron &amp; Ember · Template demo</span>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function scroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  addEventListener('scroll',scroll,{passive:true});scroll();
+  var btn=document.querySelector('.menu-btn'),mob=document.getElementById('mobile');
+  btn.addEventListener('click',function(){
+    var open=mob.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+  });
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');btn.classList.remove('open');document.body.style.overflow=''})});
+  var f=document.getElementById('reserveForm'),msg=document.getElementById('formMsg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return}
+    msg.classList.add('show');f.querySelector('button[type=submit]').textContent='Request sent ✓';
+  });
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
