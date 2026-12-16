@@ -3,10 +3,10 @@
 
   /* ---------- Data ---------- */
   var PRODUCTS = {
-    template:{name:"Template only", price:79,  time:"Files by email after payment"},
-    starter: {name:"Starter site",  price:399, time:"About 5 working days"},
-    standard:{name:"Standard site", price:749, time:"About 7 working days"},
-    premium: {name:"Premium site",  price:1490,time:"About 10 working days"}
+    template:{name:"Template only", price:30,  time:"Files by email after payment"},
+    starter: {name:"Starter site",  price:199, time:"About 5 working days"},
+    standard:{name:"Standard site", price:399, time:"About 7 working days"},
+    premium: {name:"Premium site",  price:749,time:"About 10 working days"}
   };
   var DESIGNS = {
     none:  "Not sure yet",
