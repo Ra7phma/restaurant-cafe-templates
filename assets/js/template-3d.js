@@ -186,9 +186,9 @@
   if(!s) return;
   var base = s.src.replace(/js\/template-3d\.js.*$/, '');
   var l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = base + 'css/template-seating.css';
+  l.rel = 'stylesheet'; l.href = base + 'css/template-seating.css?v=2';
   document.head.appendChild(l);
   var j = document.createElement('script');
-  j.src = base + 'js/template-seating.js';
+  j.src = base + 'js/template-seating.js?v=2';
   document.body.appendChild(j);
 })();
