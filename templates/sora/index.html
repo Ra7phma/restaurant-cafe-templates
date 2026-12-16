@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sora Omakase — Sushi Counter</title>
+<meta name="description" content="Sora is an eight-seat omakase counter serving a nightly chef's menu of seasonal nigiri and small courses. Reserve your seat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2efe8; --paper-2:#e9e4da; --ink:#151514; --muted:#6f6a61; --red:#c5312a;
+  --line:rgba(21,21,20,.14); --display:"Shippori Mincho", Georgia, serif; --body:"Jost", system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;letter-spacing:.01em}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1.3rem,4vw,3.5rem)}
+.label{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--red);font-weight:500;display:block;margin-bottom:1.2rem}
+.jp{font-family:var(--display);color:var(--muted);font-size:.82rem;letter-spacing:.22em}
+
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;background:var(--ink);color:var(--paper);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;border:1px solid var(--ink);cursor:pointer;transition:.3s ease}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.4rem clamp(1.3rem,4vw,3.5rem);transition:.35s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(242,239,232,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line);padding-top:.95rem;padding-bottom:.95rem}
+.brand{display:flex;align-items:baseline;gap:.7rem}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.65rem;letter-spacing:.18em}
+.brand span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.nav nav{display:flex;gap:2.3rem;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}
+.nav nav a{color:var(--muted);transition:color .2s;padding-bottom:3px;border-bottom:1px solid transparent}
+.nav nav a:hover{color:var(--ink);border-color:var(--red)}
+.nav .btn{padding:.7rem 1.4rem;font-size:.7rem}
+.menu-btn{display:none;flex-direction:column;gap:6px;background:none;border:0;padding:.4rem;z-index:60}
+.menu-btn span{width:26px;height:1.5px;background:var(--ink);transition:.3s}
+.menu-btn.open span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-btn.open span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.mobile{position:fixed;inset:0;z-index:45;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7rem;font-family:var(--display);font-size:2.1rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile.open{opacity:1;pointer-events:auto}
+
+/* hero */
+.hero{padding:clamp(8rem,16vh,10rem) 0 clamp(3rem,6vh,4.5rem)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.hero h1{font-size:clamp(3rem,6.4vw,5.6rem);line-height:1.02;margin-bottom:1.6rem}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--muted);font-size:1.02rem;max-width:30rem;margin-bottom:2.2rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.hero-meta{display:flex;gap:2.4rem;border-top:1px solid var(--line);padding-top:1.4rem;flex-wrap:wrap}
+.hero-meta div b{font-family:var(--display);font-size:1.05rem;display:block;font-weight:500}
+.hero-meta div span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-visual{position:relative;padding:0 1.4rem 1.4rem 0}
+.hero-visual::before{content:"";position:absolute;right:0;bottom:0;width:78%;height:82%;border:1px solid rgba(197,49,42,.45);z-index:0}
+.hero-img{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/4.2;background:var(--paper-2)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;z-index:2;left:-12px;bottom:38px;width:66px;height:66px;background:var(--red);color:var(--paper);display:grid;place-items:center;font-family:var(--display);font-size:1.55rem;box-shadow:0 12px 24px -10px rgba(197,49,42,.6)}
+.vertical{position:absolute;right:-1.6rem;top:0;writing-mode:vertical-rl;font-family:var(--display);font-size:.8rem;letter-spacing:.34em;color:var(--muted);z-index:2}
+
+/* philosophy */
+.section{padding:clamp(4.5rem,10vh,7rem) 0}
+.phil{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem)}
+.phil-item{padding:0 .2rem}
+.phil-item .jp-big{font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--ink);display:block;margin-bottom:1rem}
+.phil-item .jp-big i{font-style:normal;color:var(--red);font-size:.62em;margin-left:.3rem}
+.phil-item h3{font-family:var(--body);font-weight:500;text-transform:uppercase;font-size:.86rem;letter-spacing:.24em;margin-bottom:.6rem;line-height:1.5}
+.phil-item h3 em{font-style:normal;color:var(--muted);font-weight:300;margin-left:.5rem;letter-spacing:.14em;text-transform:none;font-family:var(--display)}
+.phil-item p{color:var(--muted);font-size:.94rem}
+.phil-item+.phil-item{border-left:1px solid var(--line);padding-left:clamp(1.5rem,4vw,4rem)}
+
+/* omakase */
+.om-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:start}
+.om-left{position:sticky;top:110px}
+.om-left h2{font-size:clamp(2.4rem,4.8vw,3.9rem);margin-bottom:1.4rem}
+.om-left p{color:var(--muted);margin-bottom:1.5rem;max-width:26rem}
+.om-img{margin-top:2rem;overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.om-img img{width:100%;height:100%;object-fit:cover}
+.course{display:grid;grid-template-columns:3.2rem 1fr auto;gap:1rem;align-items:baseline;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.course:first-child{border-top:1px solid var(--line)}
+.course b{font-family:var(--display);font-size:1rem;color:var(--red);font-weight:500}
+.course h3{font-size:1.3rem;font-weight:500}
+.course p{color:var(--muted);font-size:.9rem;margin-top:.15rem;max-width:26rem}
+.course span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.om-price{margin-top:2rem;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center;background:var(--ink);color:var(--paper);padding:1.4rem 1.7rem}
+.om-price b{font-family:var(--display);font-size:1.35rem;font-weight:500;display:block}
+.om-price small{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,239,232,.65)}
+.om-price a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid rgba(242,239,232,.5);padding-bottom:3px}
+.om-price a:hover{color:#f0b7a9;border-color:#f0b7a9}
+
+/* quote */
+.quote{background:var(--paper-2);text-align:center;padding:clamp(4rem,9vh,6.5rem) 1.4rem}
+.quote .jp{display:block;margin-bottom:1.4rem;color:var(--red)}
+.quote blockquote{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.4;max-width:820px;margin:0 auto}
+.quote cite{display:block;margin-top:1.4rem;font-style:normal;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+/* reserve */
+.reserve-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,7vw,6rem);align-items:start}
+.reserve-info h2{font-size:clamp(2.4rem,4.8vw,3.9rem);margin-bottom:1.4rem}
+.reserve-info>p{color:var(--muted);max-width:26rem;margin-bottom:2rem}
+.detail{display:flex;gap:1.2rem;padding:1rem 0;border-top:1px solid var(--line);font-size:.94rem}
+.detail span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);flex:none;width:5.4rem;padding-top:.25rem}
+.detail p{color:var(--ink)}
+.detail:last-of-type{border-bottom:1px solid var(--line)}
+form{border:1px solid var(--line);padding:clamp(1.6rem,4vw,2.6rem);background:rgba(255,255,255,.35)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.3rem}
+.field label{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:.6rem 0;font-weight:300;font-size:1rem;outline:none;border-radius:0;transition:border-color .25s}
+.field input:focus,.field select:focus{border-color:var(--red)}
+form .btn{width:100%;margin-top:.5rem}
+.form-msg{display:none;margin-top:1rem;color:var(--red);font-size:.9rem}
+.form-msg.show{display:block}
+.form-note{margin-top:.8rem;font-size:.74rem;color:var(--muted);text-align:center;letter-spacing:.04em}
+
+footer{padding:2rem clamp(1.3rem,4vw,3.5rem);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer b{font-family:var(--display);font-size:1rem;letter-spacing:.2em;color:var(--ink)}
+
+.back-pill{position:fixed;left:1.1rem;bottom:1.1rem;z-index:70;display:inline-flex;align-items:center;gap:.45rem;background:rgba(21,21,20,.85);color:var(--paper);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem 1rem;border-radius:999px;font-size:.76rem;letter-spacing:.04em;transition:.25s}
+.back-pill:hover{background:var(--red)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.om-grid,.reserve-grid{grid-template-columns:1fr}
+  .om-left{position:static}
+  .phil-grid{grid-template-columns:1fr}
+  .phil-item+.phil-item{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1.8rem}
+  .nav nav{display:none}
+  .nav .btn{display:none}
+  .menu-btn{display:flex}
+  .hero-visual{max-width:520px;margin:0 auto;width:100%}
+  .om-img{max-width:560px}
+}
+@media (max-width:600px){
+  .f-row{grid-template-columns:1fr;gap:0}
+  .vertical{display:none}
+  .hero-visual{padding:0 1rem 1rem 0}
+  .course{grid-template-columns:2.4rem 1fr;gap:.6rem}
+  .course span{grid-column:2;margin-top:-.4rem}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><b>SORA</b><span>空 · Omakase</span></a>
+  <nav><a href="#philosophy">Philosophy</a><a href="#omakase">The menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a></nav>
+  <a href="#reserve" class="btn">Reserve a seat</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile" id="mobile"><a href="#philosophy">Philosophy</a><a href="#omakase">The menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a></div>
+<a class="back-pill" href="../../index.html">← All templates</a>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="label">Sushi counter · Eight seats</span>
+        <h1>One counter.<br>One menu.<br><em>Tonight only.</em></h1>
+        <p>Sora is an eight-seat omakase counter. Each evening, our chef serves a single menu built around the morning's fish and the turn of the season. Nothing else, nothing extra.</p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn">Book the counter</a>
+          <a href="#omakase" class="btn btn-line">See the courses</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>Two seatings</b><span>6:00 pm · 8:30 pm</span></div>
+          <div><b>Eight seats</b><span>At the counter only</span></div>
+          <div><b>1 min</b><span>From Quiet River Stn.</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <span class="vertical">季節の鮨 · seasonal sushi</span>
+        <div class="hero-img"><img src="../../assets/img/sora-hero.jpg" alt="Elegant omakase sushi platter on dark stone" fetchpriority="high"></div>
+        <span class="seal" aria-hidden="true">空</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section phil" id="philosophy">
+    <div class="wrap phil-grid">
+      <div class="phil-item reveal">
+        <span class="jp-big">旬<i>shun</i></span>
+        <h3>The season <em>what is at its best today</em></h3>
+        <p>The menu changes with the catch and the calendar. A fish that tastes perfect this week may not return for months.</p>
+      </div>
+      <div class="phil-item reveal">
+        <span class="jp-big">間<i>ma</i></span>
+        <h3>The space <em>room to notice</em></h3>
+        <p>Eight seats, a hinoki counter and quiet. Each piece is served one at a time, at its own pace.</p>
+      </div>
+      <div class="phil-item reveal">
+        <span class="jp-big">手<i>te</i></span>
+        <h3>The hand <em>made in front of you</em></h3>
+        <p>No plates waiting in a kitchen. Every cut, every brush of soy and every piece of nigiri is made at your seat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="omakase">
+    <div class="wrap om-grid">
+      <div class="om-left reveal">
+        <span class="label">The omakase</span>
+        <h2>A menu that writes<br>itself each morning.</h2>
+        <p>Expect roughly eighteen moments: a few small bites, a run of seasonal nigiri, a hand roll, and something warm to finish. Tell us about allergies when you book.</p>
+        <div class="om-img"><img src="../../assets/img/sora-side.jpg" alt="Chef garnishing nigiri at a wooden counter" loading="lazy"></div>
+      </div>
+      <div class="reveal">
+        <div class="course"><b>一</b><div><h3>Owan · Clear broth</h3><p>Dashi, clams, a whisper of yuzu peel.</p></div><span>Start</span></div>
+        <div class="course"><b>二</b><div><h3>Sashimi · Three cuts</h3><p>Today's fish, aged briefly, served with fresh wasabi.</p></div><span>Raw</span></div>
+        <div class="course"><b>三</b><div><h3>Nigiri · Six pieces</h3><p>White fish, silver fish, tuna, a shellfish, and more.</p></div><span>Counter</span></div>
+        <div class="course"><b>四</b><div><h3>Signature · Today's special</h3><p>The chef's one indulgence of the evening. Ask and you shall receive.</p></div><span>Chef's pick</span></div>
+        <div class="course"><b>五</b><div><h3>Nigiri · Six more</h3><p>Rich cuts, lightly glazed: otoro, sea eel, uni when the season allows.</p></div><span>Counter</span></div>
+        <div class="course"><b>六</b><div><h3>Temaki · Hand roll</h3><p>Crisp nori, warm rice, filled at the moment it reaches you.</p></div><span>Rolled</span></div>
+        <div class="course"><b>七</b><div><h3>Warm · Tofu &amp; crab</h3><p>A small hot dish to slow the evening down.</p></div><span>Hot</span></div>
+        <div class="course"><b>八</b><div><h3>Dessert · Tamago &amp; fruit</h3><p>House-made egg custard and a slice of the season's fruit.</p></div><span>Sweet</span></div>
+        <div class="om-price">
+          <div><b>¥18,000 per guest <span style="font-family:var(--body);font-size:.8rem;font-weight:300;letter-spacing:.06em;text-transform:none;color:rgba(242,239,232,.65)">· about $120</span></b><small>Includes the full menu · tea · tax</small></div>
+          <a href="#reserve">Reserve →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap reveal">
+      <span class="jp">一期一会</span>
+      <blockquote>An evening at Sora feels less like dinner out and more like being let in on a quiet secret.</blockquote>
+      <cite>— The Fine Table Journal</cite>
+    </div>
+  </section>
+
+  <section class="section" id="reserve">
+    <div class="wrap reserve-grid">
+      <div class="reserve-info reveal">
+        <span class="label">Reservations</span>
+        <h2>Your seat is<br>waiting.</h2>
+        <p>Reservations open on the first day of each month for the month ahead. We hold a short waitlist for each seating.</p>
+        <div class="detail"><span>Counter</span><p>8 seats · Seatings at 6:00 pm and 8:30 pm<br>Wednesday – Sunday</p></div>
+        <div class="detail"><span>Find us</span><p>2F, 7 Quiet River Lane<br>One minute from Quiet River Station, East Exit</p></div>
+        <div class="detail"><span>Call</span><p>(555) 014-7702</p></div>
+      </div>
+      <form id="reserveForm" class="reveal" novalidate>
+        <div class="f-row">
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="(555) 000-0000" required></div>
+        </div>
+        <div class="f-row">
+          <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+          <div class="field"><label for="guests">Seats</label>
+            <select id="guests"><option>1 seat</option><option>2 seats</option><option>3 seats</option><option>4 seats</option></select>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="field"><label for="time">Seating</label>
+            <select id="time"><option>6:00 pm</option><option>8:30 pm</option></select>
+          </div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com" required></div>
+        </div>
+        <button type="submit" class="btn">Request a reservation</button>
+        <p class="form-msg" id="formMsg">Thank you. Your request is in — we will confirm by email within a day.</p>
+        <p class="form-note">Demo form · no data is sent</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="visit">
+  <b>SORA</b>
+  <span>2F, 7 Quiet River Lane · (555) 014-7702 · Wed – Sun</span>
+  <span>© 2026 Sora Omakase · Template demo</span>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function scroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  addEventListener('scroll',scroll,{passive:true});scroll();
+  var btn=document.querySelector('.menu-btn'),mob=document.getElementById('mobile');
+  btn.addEventListener('click',function(){
+    var open=mob.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+  });
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');btn.classList.remove('open');document.body.style.overflow=''})});
+  var f=document.getElementById('reserveForm'),msg=document.getElementById('formMsg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return}
+    msg.classList.add('show');f.querySelector('button[type=submit]').textContent='Request sent ✓';
+  });
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
