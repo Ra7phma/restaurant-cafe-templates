@@ -217,6 +217,36 @@
     stage.classList.remove("is-used");
   });
 
+  /* convert a screen point to the table under it (math, so 3D hit-test quirks do not matter) */
+  function pick(cx, cy){
+    var r = stage.getBoundingClientRect();
+    var s = parseFloat(getComputedStyle(fitEl).getPropertyValue("--fit")) || 1;
+    var SX = (cx - (r.left + r.width / 2)) / s;
+    var SY = (cy - (r.top + r.height / 2)) / s;
+    var d = 1100;
+    var tr = rx * Math.PI / 180, tz = rz * Math.PI / 180;
+    var Y1 = SY * d / (d * Math.cos(tr) + SY * Math.sin(tr));
+    var f = d / (d - Y1 * Math.sin(tr));
+    var X1 = SX / f;
+    var u = X1 * Math.cos(tz) + Y1 * Math.sin(tz) + 320;
+    var v = -X1 * Math.sin(tz) + Y1 * Math.cos(tz) + 220;
+    var best = -1, bestD = 1e9;
+    room.tables.forEach(function(t, i){
+      var dx = u - t.x, dy = v - t.y, hit, dd;
+      if(t.shape === "round"){
+        var rr = t.w / 2 + 26;
+        hit = dx * dx + dy * dy <= rr * rr;
+      } else {
+        hit = Math.abs(dx) <= t.w / 2 + 20 && Math.abs(dy) <= t.h / 2 + 26;
+      }
+      if(hit){
+        dd = Math.abs(dx) / (t.w / 2) + Math.abs(dy) / (t.h / 2);
+        if(dd < bestD){ bestD = dd; best = i; }
+      }
+    });
+    return best;
+  }
+
   /* drag to turn the room */
   var drag = null;
   stage.addEventListener("pointerdown", function(e){
@@ -244,9 +274,8 @@
     drag = null;
     stage.classList.remove("is-drag");
     if(!moved && e.type === "pointerup"){
-      var el = document.elementFromPoint(e.clientX, e.clientY);
-      var t = el && el.closest ? el.closest(".t3d-t") : null;
-      if(t && sec.contains(t)) select(+t.getAttribute("data-i"));
+      var i = pick(e.clientX, e.clientY);
+      if(i > -1) select(i);
     }
   }
   stage.addEventListener("pointerup", endDrag);
